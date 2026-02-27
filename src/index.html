@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Scientech 2473A – Level Measuring Instrument</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   WINDOWS APP STYLE  –  White / Off-White palette
+   Segoe UI typography, flat toolbar, Win32 groupbox borders
+═══════════════════════════════════════════════════════════ */
+:root {
+  --bg:        #f0f0f0;
+  --surface:   #ffffff;
+  --surface2:  #f5f5f5;
+  --surface3:  #ebebeb;
+  --border:    #d0d0d0;
+  --border2:   #a8a8a8;
+  --tb-blue1:  #1c6ee6;
+  --tb-blue2:  #004aaa;
+  --accent:    #0063b1;
+  --green:     #107c10;
+  --red:       #c42b1c;
+  --orange:    #ca5010;
+  --text:      #1a1a1a;
+  --text-sec:  #444444;
+  --text-dim:  #888888;
+}
+*  { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* ──────────────────────────────────────────────────────────
+   TITLEBAR
+────────────────────────────────────────────────────────── */
+#titlebar {
+  -webkit-app-region: drag;
+  height: 36px;
+  background: linear-gradient(180deg, var(--tb-blue1) 0%, var(--tb-blue2) 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 8px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* ── Scientech Logo ─────────────────────────────────────── */
+#tb-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#logo-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+#tb-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+#tb-brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+#tb-brand-sub {
+  font-size: 10px;
+  color: rgba(200,220,255,0.85);
+  letter-spacing: 0.2px;
+}
+
+/* ── Title center ───────────────────────────────────────── */
+#tb-title {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(220,235,255,0.7);
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+/* ── Window chrome buttons ──────────────────────────────── */
+#win-controls {
+  -webkit-app-region: no-drag;
+  margin-left: auto;
+  display: flex;
+}
+.wbtn {
+  width: 46px; height: 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #fff;
+  font-size: 10px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.1s;
+}
+.wbtn:hover        { background: rgba(255,255,255,0.15); }
+.wbtn.close:hover  { background: #c42b1c; }
+.wbtn svg { width: 10px; height: 10px; }
+
+/* ──────────────────────────────────────────────────────────
+   TOOLBAR
+────────────────────────────────────────────────────────── */
+#topbar {
+  height: 52px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  gap: 1px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.tb-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 3px;
+  border-right: 1px solid var(--border);
+  margin-right: 3px;
+}
+.tb-group:last-of-type { border-right: none; }
+
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 62px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.1s;
+  color: var(--text);
+  padding: 2px 4px;
+}
+.menu-btn .tb-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.menu-btn .tb-label {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--text-sec);
+  white-space: nowrap;
+}
+.menu-btn:hover {
+  background: rgba(0,99,177,0.08);
+  border-color: rgba(0,99,177,0.35);
+}
+.menu-btn:hover .tb-label { color: var(--accent); }
+.menu-btn:active {
+  background: rgba(0,99,177,0.14);
+  border-color: var(--accent);
+}
+.menu-btn.active {
+  background: rgba(0,99,177,0.12);
+  border-color: rgba(0,99,177,0.45);
+}
+.menu-btn.active .tb-label { color: var(--accent); }
+.menu-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.menu-btn:disabled:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.menu-btn:disabled:hover .tb-label { color: var(--text-sec); }
+
+/* Status section */
+#status-bar {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-chip {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--text-sec);
+}
+.status-chip .led {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  border: 1px solid #a0a0a0;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+.status-chip.connected {
+  border-color: #90c890;
+  background: #f4fbf4;
+  color: var(--green);
+  font-weight: 600;
+}
+.status-chip.connected .led {
+  background: radial-gradient(circle at 35% 30%, #88ee88, #00aa00);
+  border-color: #007700;
+  box-shadow: 0 0 5px rgba(0,180,0,0.55);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.55} }
+
+/* ──────────────────────────────────────────────────────────
+   APP BODY
+────────────────────────────────────────────────────────── */
+#app {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 7px;
+  gap: 7px;
+}
+#viz-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* ──────────────────────────────────────────────────────────
+   TAB CONTROL  –  Windows style
+────────────────────────────────────────────────────────── */
+#tab-bar {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6px;
+  gap: 0;
+}
+.tab {
+  padding: 5px 20px 4px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text-sec);
+  border: 1px solid var(--border2);
+  border-bottom: none;
+  background: var(--surface3);
+  border-radius: 3px 3px 0 0;
+  margin-right: 3px;
+  transition: background 0.1s, color 0.1s;
+}
+.tab.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  border-color: var(--border2);
+  position: relative;
+  z-index: 1;
+  /* Extend down to cover the border-bottom of the panel */
+  margin-bottom: -1px;
+  padding-bottom: 5px;
+}
+.tab:hover:not(.active) { background: var(--surface2); }
+
+/* ──────────────────────────────────────────────────────────
+   SENSOR READINGS BAR
+────────────────────────────────────────────────────────── */
+#sensor-bar {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+.sgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  /* Windows sunken look */
+  border-top-color:  var(--border2);
+  border-left-color: var(--border2);
+  min-width: 96px;
+  border-radius: 1px;
+}
+.slabel {
+  font-size: 9.5px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+.svalue {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.sunit { font-size: 9.5px; color: var(--text-dim); }
+.vsep { width: 1px; height: 46px; background: var(--border); margin: 0 2px; }
+
+.sp-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-top-color: var(--border2);
+  border-left-color: var(--border2);
+  border-radius: 1px;
+}
+#sp-val {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--orange);
+  min-width: 50px;
+}
+.sp-btns { display: flex; flex-direction: column; gap: 1px; }
+.sp-btns button {
+  width: 20px; height: 15px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface3) 100%);
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  font-size: 8px;
+  color: var(--text);
+  border-radius: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.1s;
+}
+.sp-btns button:hover { background: linear-gradient(180deg, #e8f0ff 0%, #d0e4ff 100%); border-color: var(--accent); }
+
+/* ──────────────────────────────────────────────────────────
+   CANVAS
+────────────────────────────────────────────────────────── */
+#canvas-wrap {
+  flex: 1;
+  background: var(--surface);
+  /* Classic Windows sunken / inset border */
+  border-top:  2px solid var(--border2);
+  border-left: 2px solid var(--border2);
+  border-right:  1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+}
+canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ──────────────────────────────────────────────────────────
+   LOG TAB
+────────────────────────────────────────────────────────── */
+#log-tab {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  overflow: hidden;
+}
+#log-tab.visible { display: flex; }
+#log-header {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface3);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+#log-clear {
+  margin-left: auto;
+  padding: 3px 10px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface3) 100%);
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: var(--red);
+  transition: background 0.1s;
+}
+#log-clear:hover { background: #fff0ee; border-color: var(--red); }
+#log-body {
+  flex: 1; overflow-y: auto;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  background: var(--surface);
+}
+#log-body::-webkit-scrollbar { width: 17px; }
+#log-body::-webkit-scrollbar-track { background: var(--surface3); border-left: 1px solid var(--border); }
+#log-body::-webkit-scrollbar-thumb { background: #b8b8b8; border: 3px solid var(--surface3); border-radius: 1px; }
+#log-body::-webkit-scrollbar-thumb:hover { background: #909090; }
+.log-row {
+  display: flex; align-items: center;
+  padding: 3px 10px;
+  border-bottom: 1px solid #f4f4f4;
+  gap: 10px;
+}
+.log-row:nth-child(even) { background: #fafafa; }
+.log-row:hover { background: #e8f0fc; }
+.log-ts    { color: var(--text-dim); min-width: 78px; }
+.log-raw   { color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-level { min-width: 56px; color: var(--accent); text-align: right; font-weight: 700; }
+
+/* ──────────────────────────────────────────────────────────
+   RIGHT PANEL
+────────────────────────────────────────────────────────── */
+#right-panel {
+  width: 234px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Windows GroupBox */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+.card-hdr {
+  padding: 5px 10px;
+  background: linear-gradient(180deg, var(--surface2) 0%, var(--surface3) 100%);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-sec);
+  display: flex; align-items: center; gap: 5px;
+}
+.card-hdr::before {
+  content: '';
+  width: 3px; height: 11px;
+  background: var(--accent);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.card-body { padding: 9px; }
+
+/* COM inputs */
+select {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-top-color: #888;
+  border-left-color: #888;
+  color: var(--text);
+  border-radius: 1px;
+  padding: 4px 6px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  outline: none;
+}
+select:focus { border-color: var(--accent); outline: 1px solid rgba(0,99,177,0.3); }
+
+/* Win32-style buttons */
+.win-btn {
+  flex: 1;
+  padding: 5px 6px;
+  border-radius: 2px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.1s;
+  border: 1px solid;
+  text-align: center;
+}
+.win-btn-green {
+  background: linear-gradient(180deg, #f4fcf4 0%, #d4ecd4 100%);
+  border-color: #6aaa6a;
+  color: #0a5c0a;
+}
+.win-btn-green:hover { background: linear-gradient(180deg,#eafcea 0%,#b8e4b8 100%); border-color: var(--green); }
+.win-btn-green:disabled { opacity: 0.4; cursor: not-allowed; }
+.win-btn-red {
+  background: linear-gradient(180deg, #fdf4f4 0%, #ecd4d4 100%);
+  border-color: #aa6a6a;
+  color: #7a1010;
+}
+.win-btn-red:hover { background: linear-gradient(180deg,#fce8e8 0%,#e4b8b8 100%); border-color: var(--red); }
+.win-btn-red:disabled { opacity: 0.4; cursor: not-allowed; }
+.win-btn-default {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface3) 100%);
+  border-color: var(--border2);
+  color: var(--text);
+}
+.win-btn-default:hover { background: linear-gradient(180deg,#eef4ff 0%,#d8e8fc 100%); border-color: var(--accent); }
+
+/* Controls grid */
+.ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.ctrl-btn {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; padding: 9px 4px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--border2);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface3) 100%);
+  cursor: pointer;
+  transition: all 0.1s;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 11px; color: var(--text-sec);
+}
+.ctrl-btn:hover {
+  background: linear-gradient(180deg, #eef4ff 0%, #d8e8fc 100%);
+  border-color: var(--accent); color: var(--accent);
+}
+.ctrl-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.ctrl-btn:disabled:hover {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface3) 100%);
+  border-color: var(--border2); color: var(--text-sec);
+}
+.ctrl-btn .ring {
+  width: 32px; height: 32px;
+  border-radius: 50%; border: 3px solid;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; transition: all 0.15s;
+}
+.ctrl-btn .ring::after {
+  content: ''; width: 18px; height: 18px;
+  border-radius: 50%; background: currentColor; opacity: 0.35;
+  transition: all 0.15s;
+}
+.ctrl-btn.start .ring { border-color: #107c10; color: #107c10; }
+.ctrl-btn.stop  .ring { border-color: #c42b1c; color: #c42b1c; }
+.ctrl-btn.pump  .ring { border-color: #ca5010; color: #ca5010; }
+.ctrl-btn.sol   .ring { border-color: #ca5010; color: #ca5010; }
+.ctrl-btn.start.active { background: linear-gradient(180deg,#f0fff0 0%,#c8e8c8 100%); border-color: #107c10; color: #107c10; }
+.ctrl-btn.start.active .ring::after { opacity: 1; }
+.ctrl-btn.pump.active, .ctrl-btn.sol.active {
+  background: linear-gradient(180deg,#fffaf0 0%,#f0d8b0 100%); border-color: #ca5010; color: #ca5010;
+}
+.ctrl-btn.pump.active .ring::after, .ctrl-btn.sol.active .ring::after { opacity: 1; }
+
+/* Actuators */
+.actuator-row {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 0; border-bottom: 1px solid #f0f0f0;
+}
+.actuator-row:last-child { border-bottom: none; }
+.act-icon {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface2); border-radius: 2px; flex-shrink: 0;
+}
+.act-icon svg { width: 15px; height: 15px; color: var(--text-sec); }
+.act-name { flex: 1; font-size: 11px; font-weight: 600; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.2px; }
+/* Realistic 3D LED */
+.led-ind {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0e0e0, #a0a0a0);
+  border: 1px solid #888;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15);
+  transition: all .25s; flex-shrink: 0;
+}
+.led-ind.on.green  { background: radial-gradient(circle at 35% 30%, #aaffaa, #00bb00); border-color: #008800; box-shadow: inset 0 2px 3px rgba(0,0,0,0.2), 0 0 7px rgba(0,200,0,0.65); }
+.led-ind.on.yellow { background: radial-gradient(circle at 35% 30%, #ffee88, #ddaa00); border-color: #aa8800; box-shadow: inset 0 2px 3px rgba(0,0,0,0.15), 0 0 7px rgba(220,160,0,0.6); }
+.led-ind.on.blue   { background: radial-gradient(circle at 35% 30%, #88ccff, #0088ee); border-color: #006699; box-shadow: inset 0 2px 3px rgba(0,0,0,0.15), 0 0 7px rgba(0,130,230,0.6); }
+.led-ind.on.red    { background: radial-gradient(circle at 35% 30%, #ffaaaa, #dd2222); border-color: #aa0000; box-shadow: inset 0 2px 3px rgba(0,0,0,0.15), 0 0 7px rgba(220,30,30,0.6); }
+
+/* Analog bars */
+.ai-row {
+  display: flex; align-items: center; gap: 7px;
+  padding: 4px 0; border-bottom: 1px solid #f0f0f0;
+}
+.ai-row:last-child { border-bottom: none; }
+.ai-name { font-size: 11px; font-family: Consolas, monospace; color: var(--text-sec); min-width: 44px; font-weight: 600; }
+.ai-bar-wrap {
+  flex: 1; height: 7px;
+  background: #e4e4e4;
+  border: 1px solid var(--border2);
+  border-top-color: #a0a0a0; border-left-color: #a0a0a0;
+  overflow: hidden;
+}
+.ai-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #5090d8, #0063b1);
+  transition: width .45s ease;
+}
+.ai-val { font-size: 11px; font-family: Consolas, monospace; color: var(--accent); min-width: 40px; text-align: right; font-weight: 700; }
+
+/* ──────────────────────────────────────────────────────────
+   WINDOWS DIALOG
+────────────────────────────────────────────────────────── */
+#modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); z-index: 100;
+  align-items: center; justify-content: center;
+}
+#modal-overlay.visible { display: flex; }
+#modal {
+  background: var(--surface);
+  border: 1px solid #888;
+  border-radius: 2px;
+  width: 330px;
+  box-shadow: 4px 4px 18px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+#modal-tb {
+  background: linear-gradient(180deg, var(--tb-blue1) 0%, var(--tb-blue2) 100%);
+  padding: 5px 8px;
+  display: flex; align-items: center; gap: 7px;
+  color: #fff; font-size: 12px; font-weight: 600;
+}
+#modal-tb svg { width: 14px; height: 14px; fill: white; opacity: 0.85; flex-shrink: 0; }
+#modal-body { padding: 14px 16px 12px; }
+.mfield { margin-bottom: 10px; }
+.mfield label { display: block; font-size: 11px; color: var(--text); margin-bottom: 4px; }
+.mfield select { width: 100%; }
+.mactions {
+  display: flex; gap: 5px; justify-content: flex-end;
+  padding-top: 10px; border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+.mactions .win-btn { flex: none; min-width: 76px; padding: 5px 10px; }
+
+/* ──────────────────────────────────────────────────────────
+   WINDOWS STATUS BAR
+────────────────────────────────────────────────────────── */
+#statusline {
+  height: 22px;
+  background: var(--surface3);
+  border-top: 1px solid var(--border2);
+  display: flex; align-items: center;
+  padding: 0 8px; gap: 0;
+  font-size: 11px; color: var(--text-sec);
+  flex-shrink: 0;
+}
+.sl-pane {
+  padding: 0 10px;
+  border-right: 1px solid var(--border2);
+  height: 100%; display: flex; align-items: center;
+  white-space: nowrap;
+}
+.sl-pane:first-child { padding-left: 4px; }
+.sl-pane:last-child { border-right: none; margin-left: auto; }
+/* Sunken statusbar panes */
+.sl-pane.sunken {
+  border-right: 1px solid #f5f5f5;
+  border-bottom: 1px solid #f5f5f5;
+  box-shadow: inset 1px 1px 0 rgba(0,0,0,0.12);
+}
+
+/* ──────────────────────────────────────────────────────────
+   TOAST (Windows notification)
+────────────────────────────────────────────────────────── */
+#toast {
+  position: fixed; bottom: 28px; right: 14px;
+  padding: 8px 14px;
+  border-radius: 2px; border: 1px solid;
+  font-size: 12px; font-family: 'Segoe UI', sans-serif;
+  z-index: 999; opacity: 0;
+  transform: translateY(5px); transition: all .22s;
+  pointer-events: none; min-width: 170px;
+  background: var(--surface);
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.18);
+  padding-left: 12px; position: fixed;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast.success { border-color: #90cc90; color: #0a6c0a; border-left: 4px solid #107c10; }
+#toast.error   { border-color: #e0a0a0; color: #9c1c1c; border-left: 4px solid #c42b1c; }
+#toast.info    { border-color: #90b8e0; color: #0050a0; border-left: 4px solid #0063b1; }
+
+/* ──────────────────────────────────────────────────────────
+   MISC
+────────────────────────────────────────────────────────── */
+#live-wrap { flex: 1; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+#live-wrap.hidden { display: none; }
+::-webkit-scrollbar { width: 17px; height: 17px; }
+::-webkit-scrollbar-track { background: var(--surface3); border-left: 1px solid var(--border); }
+::-webkit-scrollbar-thumb { background: #b8b8b8; border: 3px solid var(--surface3); border-radius: 1px; }
+::-webkit-scrollbar-thumb:hover { background: #888; }
+</style>
+</head>
+<body>
+
+<!-- ── TITLEBAR ─────────────────────────────────────────── -->
+<div id="titlebar">
+
+  <!-- Scientech Logo -->
+  <div id="tb-logo">
+    <svg id="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer glowing ring -->
+      <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <!-- Teardrop / flame body -->
+      <path d="M24 4 C24 4, 38 14, 38 26 C38 35, 32 42, 24 42 C16 42, 10 35, 10 26 C10 14, 24 4, 24 4Z"
+            fill="url(#lg1)"/>
+      <!-- Inner highlight arc -->
+      <path d="M24 8 C24 8, 34 17, 34 26 C34 33, 30 38, 24 38"
+            fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Water droplet center -->
+      <circle cx="24" cy="27" r="5" fill="rgba(255,255,255,0.88)"/>
+      <!-- S letter -->
+      <text x="24" y="31" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="8" font-weight="700" fill="#1050a0">S</text>
+      <defs>
+        <linearGradient id="lg1" x1="10" y1="4" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%"   stop-color="#90d0f8"/>
+          <stop offset="45%"  stop-color="#2888d8"/>
+          <stop offset="100%" stop-color="#60c060"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div id="tb-brand">
+      <div id="tb-brand-name">Scientech</div>
+      <div id="tb-brand-sub">2473A Level Measuring Instrument</div>
+    </div>
+  </div>
+
+  <!-- Window chrome -->
+  <div id="win-controls">
+    <button class="wbtn" onclick="window.api.minimize()" title="Minimize">
+      <svg viewBox="0 0 10 1" fill="white"><rect width="10" height="1.5"/></svg>
+    </button>
+    <button class="wbtn" onclick="window.api.maximize()" title="Maximize">
+      <svg viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="1.2"><rect x="0.6" y="0.6" width="8.8" height="8.8"/></svg>
+    </button>
+    <button class="wbtn close" onclick="window.api.close()" title="Close">
+      <svg viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">
+        <line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ── TOOLBAR ──────────────────────────────────────────── -->
+<div id="topbar">
+  <!-- Port group -->
+  <div class="tb-group">
+    <button class="menu-btn" id="btn-select-com" onclick="openModal()">
+      <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="7" width="20" height="14" rx="1"/>
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        <line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+      </svg>
+      <span class="tb-label">Select COM</span>
+    </button>
+  </div>
+
+  <!-- Run group -->
+  <div class="tb-group">
+    <button class="menu-btn" id="btn-start" onclick="cmdStart()" disabled>
+      <svg class="tb-icon" viewBox="0 0 24 24">
+        <polygon points="5,3 19,12 5,21" fill="#107c10"/>
+      </svg>
+      <span class="tb-label">Start</span>
+    </button>
+    <button class="menu-btn" id="btn-stop" onclick="cmdStop()" disabled>
+      <svg class="tb-icon" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" fill="#c42b1c"/>
+      </svg>
+      <span class="tb-label">Stop</span>
+    </button>
+  </div>
+
+  <!-- Log group -->
+  <div class="tb-group">
+    <button class="menu-btn" id="btn-log" onclick="toggleLogging()">
+      <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span class="tb-label" id="log-btn-txt">Start Logging</span>
+    </button>
+    <button class="menu-btn" id="btn-log-detail" onclick="switchTab('log')">
+      <svg class="tb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+        <circle cx="3" cy="6" r="1.2" fill="currentColor"/><circle cx="3" cy="12" r="1.2" fill="currentColor"/>
+        <circle cx="3" cy="18" r="1.2" fill="currentColor"/>
+      </svg>
+      <span class="tb-label">Log Details</span>
+    </button>
+  </div>
+
+  <!-- Status right -->
+  <div id="status-bar">
+    <div class="status-chip" id="chip-conn">
+      <div class="led"></div>
+      <span id="chip-txt">DISCONNECTED</span>
+    </div>
+    <div class="status-chip" style="font-family:Consolas,monospace;">
+      <span id="clock-txt">--:--:--</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN APP ─────────────────────────────────────────── -->
+<div id="app">
+
+  <!-- Left viz panel -->
+  <div id="viz-panel">
+    <div id="tab-bar">
+      <div class="tab active" id="tab-live" onclick="switchTab('live')">Live View</div>
+      <div class="tab" id="tab-log-btn" onclick="switchTab('log')">Log / Data</div>
+    </div>
+
+    <!-- Live view -->
+    <div id="live-wrap">
+      <div id="sensor-bar">
+        <div class="sgroup">
+          <div class="slabel">Level Sensor</div>
+          <div class="svalue" id="disp-level">0.00</div>
+          <div class="sunit">Volts (V)</div>
+        </div>
+        <div class="vsep"></div>
+        <div class="sgroup">
+          <div class="slabel">Current Liquid Level</div>
+          <div class="svalue" id="disp-pct">--</div>
+          <div class="sunit">Percent (%)</div>
+        </div>
+        <div class="vsep"></div>
+        <div class="sgroup">
+          <div class="slabel">Sensor Output</div>
+          <div class="svalue" id="disp-mA">0.00</div>
+          <div class="sunit">mA</div>
+        </div>
+        <div class="sp-group">
+          <div>
+            <div class="slabel">Set Point</div>
+            <div id="sp-val">80</div>
+            <div class="sunit">%</div>
+          </div>
+          <div class="sp-btns">
+            <button onclick="adjSP(1)">▲</button>
+            <button onclick="adjSP(-1)">▼</button>
+          </div>
+        </div>
+      </div>
+      <div id="canvas-wrap"><canvas id="scene"></canvas></div>
+    </div>
+
+    <!-- Log view -->
+    <div id="log-tab">
+      <div id="log-header">
+        <span id="log-count">0 entries</span>
+        <span id="log-file-path" style="color:var(--accent);"></span>
+        <button id="log-clear" onclick="clearLog()">Clear</button>
+      </div>
+      <div id="log-body"></div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div id="right-panel">
+
+    <!-- Controls -->
+    <div class="card">
+      <div class="card-hdr">Controls</div>
+      <div class="card-body">
+        <div class="ctrl-grid">
+          <button class="ctrl-btn start" id="ctrl-start" onclick="cmdStart()" disabled>
+            <div class="ring"></div>Start
+          </button>
+          <button class="ctrl-btn stop" id="ctrl-stop" onclick="cmdStop()" disabled>
+            <div class="ring"></div>Stop
+          </button>
+          <button class="ctrl-btn pump" id="ctrl-pump" onclick="togglePump()" disabled>
+            <div class="ring"></div>Pump
+          </button>
+          <button class="ctrl-btn sol" id="ctrl-sol" onclick="toggleSolenoid()" disabled>
+            <div class="ring"></div>Solenoid
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actuators -->
+    <div class="card">
+      <div class="card-hdr">Actuators</div>
+      <div class="card-body" style="padding:6px 9px;">
+        <div class="actuator-row">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+            </svg>
+          </div>
+          <div class="act-name">Pump</div>
+          <div class="led-ind" id="led-pump"></div>
+        </div>
+        <div class="actuator-row">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v20M5 12h14"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="act-name">Solenoid Valve</div>
+          <div class="led-ind" id="led-sol"></div>
+        </div>
+        <div class="actuator-row">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+            </svg>
+          </div>
+          <div class="act-name">Visual Indicator</div>
+          <div class="led-ind" id="led-vis"></div>
+        </div>
+        <div class="actuator-row">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </div>
+          <div class="act-name">Buzzer</div>
+          <div class="led-ind" id="led-buz"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analog Inputs -->
+    <div class="card" style="flex:1;">
+      <div class="card-hdr">Analog Inputs</div>
+      <div class="card-body">
+        <div class="ai-row"><div class="ai-name">LEVEL</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-level" style="width:0%"></div></div><div class="ai-val" id="val-level">0.00V</div></div>
+        <div class="ai-row"><div class="ai-name">AI-1</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-ai1" style="width:0%"></div></div><div class="ai-val" id="val-ai1">0.00V</div></div>
+        <div class="ai-row"><div class="ai-name">AI-2</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-ai2" style="width:0%"></div></div><div class="ai-val" id="val-ai2">0.00V</div></div>
+        <div class="ai-row"><div class="ai-name">AI-3</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-ai3" style="width:0%"></div></div><div class="ai-val" id="val-ai3">0.00V</div></div>
+        <div class="ai-row"><div class="ai-name">AI-4</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-ai4" style="width:0%"></div></div><div class="ai-val" id="val-ai4">0.00V</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Status bar -->
+<div id="statusline">
+  <div class="sl-pane sunken"><span id="sl-mode">Mode: –</span></div>
+  <div class="sl-pane sunken"><span id="sl-port">Port: Not Connected</span></div>
+  <div class="sl-pane sunken"><span id="sl-packets">Packets: 0</span></div>
+  <div class="sl-pane"><span>Scientech 2473A  |  v1.0</span></div>
+</div>
+
+<!-- Dialog -->
+<div id="modal-overlay">
+  <div id="modal">
+    <div id="modal-tb">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      COM Port Configuration
+    </div>
+    <div id="modal-body">
+      <div class="mfield">
+        <label>Serial Port:</label>
+        <select id="modal-port"><option value="">Select Port…</option></select>
+      </div>
+      <div class="mfield">
+        <label>Baud Rate:</label>
+        <select id="modal-baud">
+          <option value="9600" selected>9600</option>
+          <option value="19200">19200</option>
+          <option value="38400">38400</option>
+          <option value="57600">57600</option>
+          <option value="115200">115200</option>
+        </select>
+      </div>
+      <div class="mactions">
+        <button class="win-btn win-btn-green" onclick="doConnect()">Connect</button>
+        <button class="win-btn win-btn-red"   onclick="doDisconnect()">Disconnect</button>
+        <button class="win-btn win-btn-default" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ── STATE ────────────────────────────────────────────────── */
+const S = {
+  connected:false, running:false, pump:false, solenoid:false,
+  buzzer:false, level:0, setpoint:80, logCount:0, packets:0
+};
+
+/* ── CANVAS ───────────────────────────────────────────────── */
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() {
+  const w = document.getElementById('canvas-wrap');
+  canvas.width = w.clientWidth; canvas.height = w.clientHeight;
+}
+window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+function drawScene() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background – classic Windows dialog gray-white
+  ctx.fillStyle = '#f4f6fa'; ctx.fillRect(0,0,W,H);
+  // Subtle dot grid
+  ctx.fillStyle = 'rgba(0,0,0,0.055)';
+  for(let x=20;x<W;x+=20) for(let y=20;y<H;y+=20) ctx.fillRect(x,y,1,1);
+
+  // ── Measuring Tank ──────────────────────────────────────
+  const tx=W*0.07, ty=H*0.12, tw=W*0.15, th=H*0.68;
+
+  // Raised outer bevel (Win32 style)
+  ctx.fillStyle='#d8e4f0'; ctx.fillRect(tx-3,ty-3,tw+6,th+6);
+  // Dark top/left, light bottom/right (sunken)
+  ctx.strokeStyle='#8898b0'; ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(tx-3,ty+th+3); ctx.lineTo(tx-3,ty-3); ctx.lineTo(tx+tw+3,ty-3);
+  ctx.stroke();
+  ctx.strokeStyle='#dce8f4';
+  ctx.beginPath();
+  ctx.moveTo(tx-3,ty+th+3); ctx.lineTo(tx+tw+3,ty+th+3); ctx.lineTo(tx+tw+3,ty-3);
+  ctx.stroke();
+
+  // Tank interior
+  ctx.fillStyle='#f4f9ff'; ctx.fillRect(tx,ty,tw,th);
+  ctx.strokeStyle='#b0c8e0'; ctx.lineWidth=1;
+  ctx.strokeRect(tx,ty,tw,th);
+
+  // Water
+  const wH=th*S.level, wY=ty+th-wH;
+  if(wH>2){
+    const g=ctx.createLinearGradient(tx,wY,tx+tw,wY);
+    g.addColorStop(0,'rgba(70,150,240,0.72)');
+    g.addColorStop(1,'rgba(30,100,200,0.82)');
+    ctx.fillStyle=g; ctx.fillRect(tx,wY,tw,wH);
+    // Wave
+    const t=Date.now()/900;
+    ctx.fillStyle='rgba(130,200,255,0.3)';
+    ctx.beginPath(); ctx.moveTo(tx,wY);
+    for(let x=0;x<=tw;x++) ctx.lineTo(tx+x, wY+Math.sin((x/16)+t)*2.5);
+    ctx.lineTo(tx+tw,wY); ctx.closePath(); ctx.fill();
+    // Surface sheen
+    ctx.fillStyle='rgba(210,235,255,0.28)';
+    ctx.fillRect(tx+4,wY+2,tw*0.38,3);
+  }
+
+  // Setpoint dashed line
+  const spY=ty+th-th*(S.setpoint/100);
+  ctx.strokeStyle='rgba(190,70,0,0.7)'; ctx.lineWidth=1.5;
+  ctx.setLineDash([5,3]);
+  ctx.beginPath(); ctx.moveTo(tx-8,spY); ctx.lineTo(tx+tw+8,spY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#b84000'; ctx.font='bold 9px Segoe UI'; ctx.textAlign='left';
+  ctx.fillText('SP',tx+tw+3,spY-2);
+
+  // Gauge tick marks
+  for(let i=0;i<=10;i++){
+    const gy=ty+th-(th*i/10);
+    ctx.strokeStyle=i%5===0?'#8090a8':'#b0c0d4'; ctx.lineWidth=i%5===0?1.5:1;
+    ctx.beginPath(); ctx.moveTo(tx+tw,gy); ctx.lineTo(tx+tw+(i%5===0?8:4),gy); ctx.stroke();
+    if(i%5===0){
+      ctx.fillStyle='#6070a0'; ctx.font='9px Consolas'; ctx.textAlign='left';
+      ctx.fillText(i*10+'%',tx+tw+10,gy+4);
+    }
+  }
+  ctx.textAlign='center';
+
+  // Ultrasonic sensor on top
+  ctx.fillStyle='#dce8f4'; ctx.strokeStyle='#88aac8'; ctx.lineWidth=1.5;
+  const sx=tx+tw/2-15, sy=ty-42;
+  ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(sx,sy,30,20,2); else ctx.rect(sx,sy,30,20);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#1850a0'; ctx.font='bold 9px Consolas'; ctx.textAlign='center';
+  ctx.fillText('US',tx+tw/2,sy+14);
+  ctx.strokeStyle='#88aac8'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(tx+tw/2,sy+20); ctx.lineTo(tx+tw/2,ty); ctx.stroke();
+
+  // Tank label
+  ctx.fillStyle='#1858a0'; ctx.font='bold 11px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('MEASURING TANK',tx+tw/2,ty-52);
+  ctx.fillStyle='#5070a0'; ctx.font='10px Segoe UI';
+  ctx.fillText('w/ Ultrasonic Sensor',tx+tw/2,ty-40);
+
+  // ── Pipes ────────────────────────────────────────────────
+  const pw=9, pw2=4.5, mainY=H*0.73;
+  function hpipe(x1,x2,y){
+    ctx.fillStyle='#ccd8e8'; ctx.strokeStyle='#88a0bc'; ctx.lineWidth=1;
+    ctx.fillRect(Math.min(x1,x2),y-pw2,Math.abs(x2-x1),pw);
+    ctx.strokeRect(Math.min(x1,x2),y-pw2,Math.abs(x2-x1),pw);
+    ctx.fillStyle='rgba(255,255,255,0.4)';
+    ctx.fillRect(Math.min(x1,x2),y-pw2,Math.abs(x2-x1),2);
+  }
+  function vpipe(x,y1,y2){
+    ctx.fillStyle='#ccd8e8'; ctx.strokeStyle='#88a0bc'; ctx.lineWidth=1;
+    ctx.fillRect(x-pw2,Math.min(y1,y2),pw,Math.abs(y2-y1));
+    ctx.strokeRect(x-pw2,Math.min(y1,y2),pw,Math.abs(y2-y1));
+    ctx.fillStyle='rgba(255,255,255,0.4)';
+    ctx.fillRect(x-pw2,Math.min(y1,y2),2,Math.abs(y2-y1));
+  }
+  const outX=tx+tw/2, vx=W*0.38;
+  vpipe(outX,ty+th,mainY);
+  hpipe(outX,vx+14,mainY);
+  hpipe(vx-14,W*0.52,mainY);
+
+  // ── Storage Tank ─────────────────────────────────────────
+  const stX=W*0.52, stY=H*0.26, stW=W*0.40, stH=H*0.60;
+  ctx.fillStyle='#d8e4f0'; ctx.fillRect(stX-3,stY-3,stW+6,stH+6);
+  ctx.strokeStyle='#8898b0'; ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(stX-3,stY+stH+3); ctx.lineTo(stX-3,stY-3); ctx.lineTo(stX+stW+3,stY-3); ctx.stroke();
+  ctx.strokeStyle='#dce8f4';
+  ctx.beginPath();
+  ctx.moveTo(stX-3,stY+stH+3); ctx.lineTo(stX+stW+3,stY+stH+3); ctx.lineTo(stX+stW+3,stY-3); ctx.stroke();
+  ctx.fillStyle='#f4f9ff'; ctx.strokeStyle='#a0b8d0'; ctx.lineWidth=1.5;
+  ctx.fillRect(stX,stY,stW,stH); ctx.strokeRect(stX,stY,stW,stH);
+  // Storage water 75%
+  const stwh=stH*0.75, stwY=stY+stH-stwh;
+  const sg=ctx.createLinearGradient(stX,stwY,stX+stW,stwY);
+  sg.addColorStop(0,'rgba(60,140,230,0.62)'); sg.addColorStop(1,'rgba(30,90,190,0.78)');
+  ctx.fillStyle=sg; ctx.fillRect(stX,stwY,stW,stwh);
+  ctx.fillStyle='rgba(180,220,255,0.2)'; ctx.fillRect(stX+8,stwY+4,stW*0.3,4);
+  // Connection pipe
+  vpipe(stX+stW/2,mainY,stY+stH);
+  ctx.fillStyle='#1858a0'; ctx.font='bold 11px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('STORAGE TANK',stX+stW/2,stY-12);
+
+  // ── Valve ────────────────────────────────────────────────
+  const vo=S.solenoid&&S.running;
+  ctx.fillStyle=vo?'#e4f8e4':'#f0f0f0';
+  ctx.strokeStyle=vo?'#107c10':'#909090'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(vx-13,mainY-11); ctx.lineTo(vx+13,mainY+11);
+  ctx.lineTo(vx+13,mainY-11); ctx.lineTo(vx-13,mainY+11);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#555'; ctx.font='10px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('Valve',vx,mainY+26);
+
+  // ── Pump ─────────────────────────────────────────────────
+  const pX=stX+stW/2, pY=stY+stH+20, po=S.pump&&S.running;
+  ctx.fillStyle=po?'#e4f8e4':'#f0f0f0';
+  ctx.strokeStyle=po?'#107c10':'#909090'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.arc(pX,pY,18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  if(po){
+    const t=Date.now()/200;
+    ctx.strokeStyle='rgba(0,90,160,0.6)'; ctx.lineWidth=1.5;
+    for(let i=0;i<4;i++){
+      const a=t+i*Math.PI/2;
+      ctx.beginPath(); ctx.moveTo(pX,pY); ctx.lineTo(pX+Math.cos(a)*12,pY+Math.sin(a)*12); ctx.stroke();
+    }
+  } else {
+    ctx.strokeStyle='#c0c0c0'; ctx.lineWidth=1;
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2+0.4;
+      ctx.beginPath(); ctx.moveTo(pX,pY); ctx.lineTo(pX+Math.cos(a)*11,pY+Math.sin(a)*11); ctx.stroke();
+    }
+  }
+  ctx.fillStyle='#555'; ctx.font='10px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('Pump',pX,pY+34);
+
+  // ── Disconnect overlay ───────────────────────────────────
+  if(!S.connected){
+    ctx.fillStyle='rgba(244,246,250,0.82)'; ctx.fillRect(0,0,W,H);
+    const bW=380,bH=82,bX=W/2-bW/2,bY=H/2-bH/2;
+    // Window border (raised)
+    ctx.fillStyle='#ffffff'; ctx.fillRect(bX,bY,bW,bH);
+    ctx.strokeStyle='#888'; ctx.lineWidth=1; ctx.strokeRect(bX,bY,bW,bH);
+    // Blue titlebar
+    const hg=ctx.createLinearGradient(bX,bY,bX,bY+22);
+    hg.addColorStop(0,'#1c6ee6'); hg.addColorStop(1,'#004aaa');
+    ctx.fillStyle=hg; ctx.fillRect(bX,bY,bW,22);
+    ctx.fillStyle='#fff'; ctx.font='bold 11.5px Segoe UI'; ctx.textAlign='left';
+    ctx.fillText('  Information',bX+6,bY+15);
+    ctx.fillStyle='#222'; ctx.font='13px Segoe UI'; ctx.textAlign='center';
+    ctx.fillText('Please select a COM port to begin monitoring.',W/2,H/2+14);
+    ctx.fillStyle='#777'; ctx.font='11px Segoe UI';
+    ctx.fillText('Click "Select COM" in the toolbar.',W/2,H/2+32);
+  }
+  requestAnimationFrame(drawScene);
+}
+drawScene();
+
+/* ── CLOCK ────────────────────────────────────────────────── */
+function tick(){ document.getElementById('clock-txt').textContent = new Date().toLocaleTimeString('en-GB'); }
+setInterval(tick, 1000); tick();
+
+/* ── TABS ─────────────────────────────────────────────────── */
+function switchTab(t){
+  document.getElementById('tab-live').classList.toggle('active', t==='live');
+  document.getElementById('tab-log-btn').classList.toggle('active', t==='log');
+  document.getElementById('live-wrap').classList.toggle('hidden', t!=='live');
+  document.getElementById('log-tab').classList.toggle('visible', t==='log');
+}
+
+/* ── MODAL ────────────────────────────────────────────────── */
+async function openModal(){
+  document.getElementById('modal-overlay').classList.add('visible');
+  const ports = await window.api.listPorts();
+  const s = document.getElementById('modal-port');
+  s.innerHTML='<option value="">Select Port…</option>';
+  ports.forEach(p=>{ const o=document.createElement('option'); o.value=o.textContent=p; s.appendChild(o); });
+}
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('visible'); }
+document.getElementById('modal-overlay').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal(); });
+
+/* ── CONNECT ──────────────────────────────────────────────── */
+async function doConnect(){
+  const port=document.getElementById('modal-port').value;
+  const baud=document.getElementById('modal-baud').value;
+  if(!port){ toast('Please select a COM port.','error'); return; }
+  const r=await window.api.connectPort(port,baud);
+  if(r.success){ setConn(true,port); closeModal(); toast(`Connected to ${port} @ ${baud}`,'success'); }
+  else toast('Connection failed: '+r.error,'error');
+}
+async function doDisconnect(){ await window.api.disconnectPort(); setConn(false); closeModal(); toast('Disconnected.','info'); }
+function setConn(yes,name=''){
+  S.connected=yes;
+  document.getElementById('chip-txt').textContent = yes ? name : 'DISCONNECTED';
+  document.getElementById('chip-conn').classList.toggle('connected',yes);
+  document.getElementById('sl-port').textContent = 'Port: '+(yes?name:'Not Connected');
+  ['btn-start','btn-stop'].forEach(id=>document.getElementById(id).disabled=!yes);
+  ['ctrl-start','ctrl-stop','ctrl-pump','ctrl-sol'].forEach(id=>document.getElementById(id).disabled=!yes);
+  if(!yes){ S.running=false; S.pump=false; S.solenoid=false; updUI(); }
+}
+
+/* ── COMMANDS ─────────────────────────────────────────────── */
+async function cmdStart(){ const r=await window.api.sendCommand('START'); if(r.success){ S.running=true; updUI(); } }
+async function cmdStop(){  const r=await window.api.sendCommand('STOP');  if(r.success){ S.running=false; S.pump=false; S.solenoid=false; updUI(); } }
+async function togglePump(){
+  if(!S.running){ toast('Start the system first.','info'); return; }
+  const r=await window.api.sendCommand(S.pump?'PUMP OFF':'PUMP ON');
+  if(r.success){ S.pump=!S.pump; updUI(); }
+}
+async function toggleSolenoid(){
+  if(!S.running){ toast('Start the system first.','info'); return; }
+  const r=await window.api.sendCommand(S.solenoid?'SOL OFF':'SOL ON');
+  if(r.success){ S.solenoid=!S.solenoid; updUI(); }
+}
+
+/* ── SETPOINT ─────────────────────────────────────────────── */
+function adjSP(d){ S.setpoint=Math.max(0,Math.min(100,S.setpoint+d)); document.getElementById('sp-val').textContent=S.setpoint; }
+
+/* ── SERIAL DATA ──────────────────────────────────────────── */
+window.api.onSerialData(line=>{
+  const ex=k=>{ const m=line.match(new RegExp(k+':[\\s]?([\\d.]+)')); return m?parseFloat(m[1]):null; };
+  const exs=k=>{ const m=line.match(new RegExp(k+':(\\w+)')); return m?m[1]:null; };
+  const run=ex('RUN'), pump=ex('PUMP'), sol=ex('SOL');
+  const lv=ex('LEVEL_V'), a1=ex('AI1_V'), a2=ex('AI2_V'), a3=ex('AI3_V'), a4=ex('AI4_V');
+  const mode=exs('MODE');
+  if(run!==null)  S.running=!!run;
+  if(pump!==null) S.pump=!!pump;
+  if(sol!==null)  S.solenoid=!!sol;
+  if(lv!==null){
+    S.level=Math.min(1,lv/5);
+    document.getElementById('disp-level').textContent=lv.toFixed(2);
+    document.getElementById('disp-pct').textContent=(S.level*100).toFixed(1);
+    document.getElementById('disp-mA').textContent=(4+S.level*16).toFixed(2);
+    setAI('level',lv);
+  }
+  if(a1!==null) setAI('ai1',a1); if(a2!==null) setAI('ai2',a2);
+  if(a3!==null) setAI('ai3',a3); if(a4!==null) setAI('ai4',a4);
+  if(mode) document.getElementById('sl-mode').textContent='Mode: '+mode;
+  S.packets++; document.getElementById('sl-packets').textContent='Packets: '+S.packets;
+  updUI(); addLog(line,lv);
+});
+window.api.onSerialError(m=>toast('Serial error: '+m,'error'));
+window.api.onPortClosed(()=>{ setConn(false); toast('Port closed.','info'); });
+
+function setAI(id,v){
+  const p=Math.min(100,(v/5)*100).toFixed(0)+'%';
+  const b=document.getElementById('bar-'+id), val=document.getElementById('val-'+id);
+  if(b) b.style.width=p; if(val) val.textContent=v.toFixed(2)+'V';
+}
+
+/* ── UI UPDATE ────────────────────────────────────────────── */
+function updUI(){
+  document.getElementById('ctrl-start').classList.toggle('active',S.running);
+  document.getElementById('ctrl-pump').classList.toggle('active',S.pump);
+  document.getElementById('ctrl-sol').classList.toggle('active',S.solenoid);
+  led('led-pump',S.pump&&S.running,'green'); led('led-sol',S.solenoid&&S.running,'yellow');
+  led('led-vis',S.running,'blue'); led('led-buz',S.buzzer,'red');
+}
+function led(id,on,color){ const e=document.getElementById(id); if(e) e.className='led-ind'+(on?` on ${color}`:''); }
+
+/* ── LOGGING ──────────────────────────────────────────────── */
+let loggingOn=false;
+async function toggleLogging(){
+  if(!loggingOn){
+    const r=await window.api.startLogging(); if(!r.success){ toast('Logging cancelled.','info'); return; }
+    loggingOn=true; document.getElementById('log-btn-txt').textContent='Stop Logging';
+    document.getElementById('btn-log').classList.add('active');
+    document.getElementById('log-file-path').textContent=r.filePath||'';
+    toast('Data logging started.','success');
+  } else {
+    await window.api.stopLogging(); loggingOn=false;
+    document.getElementById('log-btn-txt').textContent='Start Logging';
+    document.getElementById('btn-log').classList.remove('active');
+    toast('Logging stopped – file saved.','info');
+  }
+}
+
+function addLog(raw,lv){
+  const ts=new Date().toTimeString().split(' ')[0]; S.logCount++;
+  const row=document.createElement('div'); row.className='log-row';
+  row.innerHTML=`<span class="log-ts">${ts}</span><span class="log-raw">${raw}</span><span class="log-level">${lv!==null?lv.toFixed(2)+'V':'—'}</span>`;
+  const body=document.getElementById('log-body');
+  body.appendChild(row); body.scrollTop=body.scrollHeight;
+  while(body.children.length>500) body.removeChild(body.firstChild);
+  document.getElementById('log-count').textContent=S.logCount+' entries';
+}
+function clearLog(){
+  document.getElementById('log-body').innerHTML=''; S.logCount=0;
+  document.getElementById('log-count').textContent='0 entries';
+}
+
+/* ── TOAST ────────────────────────────────────────────────── */
+let tT;
+
+function toast(msg,type='info'){
+  const t=document.getElementById('toast'); t.textContent=msg; t.className=`show ${type}`;
+  clearTimeout(tT); tT=setTimeout(()=>t.className='',3500);
+}
+</script>
+</body>
+</html>
