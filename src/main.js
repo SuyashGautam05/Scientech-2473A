@@ -19,13 +19,12 @@ function createWindow() {
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js')
     },
-    frame: false,
-    backgroundColor: '#0a0e1a',
-    icon: path.join(__dirname, 'assets', 'icon.png')
+    frame: true,
+    icon: path.join(__dirname, 'logo.ico')
   });
 
   mainWindow.loadFile('src/index.html');
-//   mainWindow.webContents.openDevTools();
+  mainWindow.webContents.openDevTools();
 
   mainWindow.on('closed', () => {
     if (serialPort && serialPort.isOpen) {

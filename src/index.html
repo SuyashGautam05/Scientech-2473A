@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Scientech 2473A – Level Measuring Instrument</title>
+<title>Scientech 2473A - Level Measuring Instrument</title>
 <style>
 /* ═══════════════════════════════════════════════════════════
    WINDOWS APP STYLE  –  White / Off-White palette
@@ -38,79 +38,6 @@ body {
   flex-direction: column;
   user-select: none;
 }
-
-/* ──────────────────────────────────────────────────────────
-   TITLEBAR
-────────────────────────────────────────────────────────── */
-#titlebar {
-  -webkit-app-region: drag;
-  height: 36px;
-  background: linear-gradient(180deg, var(--tb-blue1) 0%, var(--tb-blue2) 100%);
-  display: flex;
-  align-items: center;
-  padding: 0 4px 0 8px;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-
-/* ── Scientech Logo ─────────────────────────────────────── */
-#tb-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-#logo-mark {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-}
-#tb-brand {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-#tb-brand-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-}
-#tb-brand-sub {
-  font-size: 10px;
-  color: rgba(200,220,255,0.85);
-  letter-spacing: 0.2px;
-}
-
-/* ── Title center ───────────────────────────────────────── */
-#tb-title {
-  position: absolute;
-  left: 50%; transform: translateX(-50%);
-  font-size: 12px;
-  color: rgba(220,235,255,0.7);
-  letter-spacing: 0.3px;
-  pointer-events: none;
-}
-
-/* ── Window chrome buttons ──────────────────────────────── */
-#win-controls {
-  -webkit-app-region: no-drag;
-  margin-left: auto;
-  display: flex;
-}
-.wbtn {
-  width: 46px; height: 30px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: #fff;
-  font-size: 10px;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.1s;
-}
-.wbtn:hover        { background: rgba(255,255,255,0.15); }
-.wbtn.close:hover  { background: #c42b1c; }
-.wbtn svg { width: 10px; height: 10px; }
 
 /* ──────────────────────────────────────────────────────────
    TOOLBAR
@@ -218,6 +145,56 @@ body {
   animation: blink 2s infinite;
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.55} }
+
+/* ──────────────────────────────────────────────────────────
+   HEADER
+────────────────────────────────────────────────────────── */
+#header {
+  height: 63px;
+  /* background: linear-gradient(180deg, #1c6ee6 0%, #004aaa 100%); */
+  background: linear-gradient(180deg, #e6b71c 0%, #aa8b00 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+#header-logo {
+  width: 214px;
+  height: 71px;
+  /* background: rgba(255,255,255,0.95); */
+  /* border-radius: 4px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* box-shadow: 0 2px 4px rgba(0,0,0,0.2); */
+  padding: 4px;
+}
+#header-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 15pc;
+  flex-shrink: 0;
+}
+#header-title {
+  font-size: 23px;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+#header-subtitle {
+  font-size: 11px;
+  color: rgba(200,220,255,0.9);
+  letter-spacing: 0.3px;
+}
 
 /* ──────────────────────────────────────────────────────────
    APP BODY
@@ -695,52 +672,14 @@ select:focus { border-color: var(--accent); outline: 1px solid rgba(0,99,177,0.3
 </head>
 <body>
 
-<!-- ── TITLEBAR ─────────────────────────────────────────── -->
-<div id="titlebar">
-
-  <!-- Scientech Logo -->
-  <div id="tb-logo">
-    <svg id="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-      <!-- Outer glowing ring -->
-      <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
-      <!-- Teardrop / flame body -->
-      <path d="M24 4 C24 4, 38 14, 38 26 C38 35, 32 42, 24 42 C16 42, 10 35, 10 26 C10 14, 24 4, 24 4Z"
-            fill="url(#lg1)"/>
-      <!-- Inner highlight arc -->
-      <path d="M24 8 C24 8, 34 17, 34 26 C34 33, 30 38, 24 38"
-            fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
-      <!-- Water droplet center -->
-      <circle cx="24" cy="27" r="5" fill="rgba(255,255,255,0.88)"/>
-      <!-- S letter -->
-      <text x="24" y="31" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="8" font-weight="700" fill="#1050a0">S</text>
-      <defs>
-        <linearGradient id="lg1" x1="10" y1="4" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%"   stop-color="#90d0f8"/>
-          <stop offset="45%"  stop-color="#2888d8"/>
-          <stop offset="100%" stop-color="#60c060"/>
-        </linearGradient>
-      </defs>
-    </svg>
-
-    <div id="tb-brand">
-      <div id="tb-brand-name">Scientech</div>
-      <div id="tb-brand-sub">2473A Level Measuring Instrument</div>
-    </div>
+<!-- ── HEADER ───────────────────────────────────────────── -->
+<div id="header">
+  <div id="header-logo">
+    <img src="./Scientech logo-2.png" alt="Scientech Logo" />
   </div>
-
-  <!-- Window chrome -->
-  <div id="win-controls">
-    <button class="wbtn" onclick="window.api.minimize()" title="Minimize">
-      <svg viewBox="0 0 10 1" fill="white"><rect width="10" height="1.5"/></svg>
-    </button>
-    <button class="wbtn" onclick="window.api.maximize()" title="Maximize">
-      <svg viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="1.2"><rect x="0.6" y="0.6" width="8.8" height="8.8"/></svg>
-    </button>
-    <button class="wbtn close" onclick="window.api.close()" title="Close">
-      <svg viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">
-        <line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/>
-      </svg>
-    </button>
+  <div id="header-content">
+    <div id="header-title">Scientech 2473A Level Measuring Instrument</div>
+    <div id="header-subtitle"></div>
   </div>
 </div>
 
@@ -841,6 +780,7 @@ select:focus { border-color: var(--accent); outline: 1px solid rgba(0,99,177,0.3
             <div class="slabel">Set Point</div>
             <div id="sp-val">80</div>
             <div class="sunit">%</div>
+            <div id="sp-volt" style="font-family:Consolas,monospace;font-size:10px;color:#888;margin-top:2px;">4.00 V</div>
           </div>
           <div class="sp-btns">
             <button onclick="adjSP(1)">▲</button>
@@ -930,7 +870,7 @@ select:focus { border-color: var(--accent); outline: 1px solid rgba(0,99,177,0.3
     </div>
 
     <!-- Analog Inputs -->
-    <div class="card" style="flex:1;">
+    <!-- <div class="card" style="flex:1;">
       <div class="card-hdr">Analog Inputs</div>
       <div class="card-body">
         <div class="ai-row"><div class="ai-name">LEVEL</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-level" style="width:0%"></div></div><div class="ai-val" id="val-level">0.00V</div></div>
@@ -939,7 +879,7 @@ select:focus { border-color: var(--accent); outline: 1px solid rgba(0,99,177,0.3
         <div class="ai-row"><div class="ai-name">AI-3</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-ai3" style="width:0%"></div></div><div class="ai-val" id="val-ai3">0.00V</div></div>
         <div class="ai-row"><div class="ai-name">AI-4</div><div class="ai-bar-wrap"><div class="ai-bar" id="bar-ai4" style="width:0%"></div></div><div class="ai-val" id="val-ai4">0.00V</div></div>
       </div>
-    </div>
+    </div> -->
 
   </div>
 </div>
@@ -1242,30 +1182,59 @@ async function toggleSolenoid(){
 }
 
 /* ── SETPOINT ─────────────────────────────────────────────── */
-function adjSP(d){ S.setpoint=Math.max(0,Math.min(100,S.setpoint+d)); document.getElementById('sp-val').textContent=S.setpoint; }
+async function adjSP(d){
+  S.setpoint = Math.max(0, Math.min(100, S.setpoint + d));
+  document.getElementById('sp-val').textContent = S.setpoint;
+  // Convert 0–100% → 0.00–5.00 V and send to Arduino immediately
+  const voltage = (S.setpoint / 100 * 5).toFixed(2);
+  document.getElementById('sp-volt').textContent = voltage + ' V';
+  if(S.connected){
+    const r = await window.api.sendCommand(voltage);
+    if(!r.success) toast('Setpoint send failed: ' + r.error, 'error');
+    else toast('Setpoint → ' + S.setpoint + '% (' + voltage + ' V) sent', 'success');
+  }
+}
 
 /* ── SERIAL DATA ──────────────────────────────────────────── */
 window.api.onSerialData(line=>{
-  const ex=k=>{ const m=line.match(new RegExp(k+':[\\s]?([\\d.]+)')); return m?parseFloat(m[1]):null; };
-  const exs=k=>{ const m=line.match(new RegExp(k+':(\\w+)')); return m?m[1]:null; };
-  const run=ex('RUN'), pump=ex('PUMP'), sol=ex('SOL');
-  const lv=ex('LEVEL_V'), a1=ex('AI1_V'), a2=ex('AI2_V'), a3=ex('AI3_V'), a4=ex('AI4_V');
-  const mode=exs('MODE');
-  if(run!==null)  S.running=!!run;
-  if(pump!==null) S.pump=!!pump;
-  if(sol!==null)  S.solenoid=!!sol;
-  if(lv!==null){
-    S.level=Math.min(1,lv/5);
-    document.getElementById('disp-level').textContent=lv.toFixed(2);
-    document.getElementById('disp-pct').textContent=(S.level*100).toFixed(1);
-    document.getElementById('disp-mA').textContent=(4+S.level*16).toFixed(2);
-    setAI('level',lv);
+  // Arduino CSV format: RUN,PUMP,SOL,MODE,LEVEL_V,AI1_V,AI2_V,AI3_V,AI4_V
+  const parts = line.split(',');
+  if(parts.length < 9){
+    // Not a data packet (e.g. "System Ready"), just log it
+    addLog(line, null); return;
   }
-  if(a1!==null) setAI('ai1',a1); if(a2!==null) setAI('ai2',a2);
-  if(a3!==null) setAI('ai3',a3); if(a4!==null) setAI('ai4',a4);
-  if(mode) document.getElementById('sl-mode').textContent='Mode: '+mode;
-  S.packets++; document.getElementById('sl-packets').textContent='Packets: '+S.packets;
-  updUI(); addLog(line,lv);
+  const run  = parseInt(parts[0]);
+  const pump = parseInt(parts[1]);
+  const sol  = parseInt(parts[2]);
+  const mode = parseInt(parts[3]);   // 0=Manual, 1=Touch
+  const lv   = parseFloat(parts[4]);
+  const a1   = parseFloat(parts[5]);
+  const a2   = parseFloat(parts[6]);
+  const a3   = parseFloat(parts[7]);
+  const a4   = parseFloat(parts[8]);
+
+  if(!isNaN(run))  S.running   = !!run;
+  if(!isNaN(pump)) S.pump      = !!pump;
+  if(!isNaN(sol))  S.solenoid  = !!sol;
+
+  if(!isNaN(lv)){
+    S.level = Math.min(1, lv/5);
+    document.getElementById('disp-level').textContent = lv.toFixed(2);
+    document.getElementById('disp-pct').textContent   = (S.level*100).toFixed(1);
+    document.getElementById('disp-mA').textContent    = (4 + S.level*16).toFixed(2);
+    setAI('level', lv);
+  }
+  if(!isNaN(a1)) setAI('ai1',a1);
+  if(!isNaN(a2)) setAI('ai2',a2);
+  if(!isNaN(a3)) setAI('ai3',a3);
+  if(!isNaN(a4)) setAI('ai4',a4);
+
+  if(!isNaN(mode))
+    document.getElementById('sl-mode').textContent = 'Mode: ' + (mode===0?'MANUAL':'TOUCH');
+
+  S.packets++;
+  document.getElementById('sl-packets').textContent = 'Packets: ' + S.packets;
+  updUI(); addLog(line, lv);
 });
 window.api.onSerialError(m=>toast('Serial error: '+m,'error'));
 window.api.onPortClosed(()=>{ setConn(false); toast('Port closed.','info'); });

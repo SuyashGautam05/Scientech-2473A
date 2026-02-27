@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Scientech 2473A</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ── White/Off-white palette ── */
+  --bg:          #eef0f4;
+  --surface:     #ffffff;
+  --surface-2:   #f8f9fb;
+  --surface-3:   #f2f4f7;
+  --surface-4:   #e8eaee;
+
+  /* ── Borders ── */
+  --b1: #e2e5ea;
+  --b2: #cdd1d9;
+  --b3: #b0b7c3;
+
+  /* ── Brand blue ── */
+  --blue:        #0062cc;
+  --blue-light:  #e8f0fb;
+  --blue-mid:    #2176d4;
+  --blue-dark:   #004a99;
+  --title-top:   #1565d8;
+  --title-bot:   #003c8f;
+
+  /* ── Semantic ── */
+  --green:       #0d7a3e;
+  --green-bg:    #e8f8ef;
+  --red:         #bf1e2e;
+  --red-bg:      #fdf0f0;
+  --amber:       #b45309;
+  --amber-bg:    #fef8ec;
+
+  /* ── Text ── */
+  --t1: #0f172a;
+  --t2: #374151;
+  --t3: #6b7280;
+  --t4: #9ca3af;
+
+  /* ── Shadows ── */
+  --sh-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --sh-md:  0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+  --sh-lg:  0 8px 30px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 12.5px;
+  background: var(--bg);
+  color: var(--t1);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ════════════════════════════════════════════════
+   TITLEBAR
+════════════════════════════════════════════════ */
+#titlebar {
+  -webkit-app-region: drag;
+  height: 42px;
+  background: linear-gradient(135deg, var(--title-top) 0%, var(--title-bot) 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 10px;
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,62,143,.35);
+}
+
+/* Subtle shine strip on top of titlebar */
+#titlebar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,255,255,.25);
+  pointer-events: none;
+}
+
+#tb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+#logo-svg { width: 28px; height: 28px; flex-shrink: 0; }
+
+#tb-text { display: flex; flex-direction: column; gap: 1px; }
+
+#tb-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .3px;
+  line-height: 1;
+}
+#tb-sub {
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(200,220,255,.80);
+  letter-spacing: .1px;
+}
+
+#tb-divider {
+  width: 1px; height: 22px;
+  background: rgba(255,255,255,.18);
+  margin: 0 14px;
+  flex-shrink: 0;
+}
+
+#tb-com-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.20);
+  font-size: 10.5px;
+  color: rgba(220,235,255,.85);
+  font-family: 'JetBrains Mono', monospace;
+  transition: all .25s;
+}
+#tb-com-badge.online {
+  background: rgba(20,200,100,.15);
+  border-color: rgba(20,200,100,.35);
+  color: #7effc2;
+}
+#tb-com-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  flex-shrink: 0;
+  transition: all .3s;
+}
+#tb-com-badge.online #tb-com-dot {
+  background: #2dff9c;
+  box-shadow: 0 0 6px rgba(45,255,156,.8);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .5; transform: scale(.85); }
+}
+
+#win-btns {
+  -webkit-app-region: no-drag;
+  margin-left: auto;
+  display: flex;
+  gap: 1px;
+}
+.wbtn {
+  width: 42px; height: 32px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,.85);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .12s;
+  border-radius: 3px;
+}
+.wbtn:hover         { background: rgba(255,255,255,.16); }
+.wbtn.x:hover       { background: #c42b1c; color: #fff; }
+.wbtn svg { width: 11px; height: 11px; }
+
+/* ════════════════════════════════════════════════
+   TOOLBAR
+════════════════════════════════════════════════ */
+#toolbar {
+  height: 56px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--b1);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 4px;
+  flex-shrink: 0;
+  box-shadow: var(--sh-sm);
+}
+
+.tb-divider {
+  width: 1px; height: 32px;
+  background: var(--b1);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+.tb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 64px;
+  height: 48px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.tb-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--blue);
+  opacity: 0;
+  transition: opacity .15s;
+  border-radius: 6px;
+}
+.tb-btn:hover { border-color: var(--b2); background: var(--surface-3); }
+.tb-btn:hover::before { opacity: .04; }
+.tb-btn:active { background: var(--surface-4); }
+.tb-btn.active { border-color: var(--blue); background: var(--blue-light); }
+.tb-btn:disabled { opacity: .38; cursor: not-allowed; pointer-events: none; }
+
+.tb-icon {
+  width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.tb-icon svg { width: 20px; height: 20px; }
+.tb-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--t2);
+  white-space: nowrap;
+  letter-spacing: .1px;
+  position: relative; z-index: 1;
+}
+.tb-btn.active .tb-label { color: var(--blue); }
+.tb-btn:hover .tb-label { color: var(--t1); }
+
+/* Status right side */
+#tb-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--b1);
+  background: var(--surface-2);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--t3);
+  font-family: 'JetBrains Mono', monospace;
+  transition: all .25s;
+}
+.status-pill .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--b2);
+  flex-shrink: 0;
+}
+.status-pill.live {
+  border-color: rgba(13,122,62,.3);
+  background: var(--green-bg);
+  color: var(--green);
+}
+.status-pill.live .dot {
+  background: var(--green);
+  box-shadow: 0 0 6px rgba(13,122,62,.5);
+  animation: pulse-dot 2s infinite;
+}
+.clock-pill {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--b1);
+  background: var(--surface-2);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--t3);
+}
+
+/* ════════════════════════════════════════════════
+   MAIN LAYOUT
+════════════════════════════════════════════════ */
+#body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 10px;
+  gap: 10px;
+}
+
+/* ════════════════════════════════════════════════
+   LEFT COLUMN
+════════════════════════════════════════════════ */
+#left-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* ── Tabs ── */
+#tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0;
+}
+.tab {
+  padding: 7px 22px;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--t3);
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: var(--surface-3);
+  transition: all .15s;
+  letter-spacing: .1px;
+}
+.tab.active {
+  background: var(--surface);
+  color: var(--blue);
+  border-color: var(--b2);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  padding-bottom: 8px;
+}
+.tab:hover:not(.active) { background: var(--surface-2); color: var(--t2); }
+
+/* ── Metrics bar ── */
+#metrics {
+  background: var(--surface);
+  border: 1px solid var(--b2);
+  border-radius: 0 10px 10px 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  box-shadow: var(--sh-sm);
+  flex-shrink: 0;
+}
+.metric-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 16px;
+  position: relative;
+}
+.metric-card + .metric-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 4px; bottom: 4px;
+  width: 1px;
+  background: var(--b1);
+}
+.metric-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--t4);
+}
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--blue);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.metric-unit {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--t4);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+
+/* Setpoint card special */
+.metric-card.sp { background: var(--surface-2); border-radius: 8px; flex: 0 0 auto; }
+.metric-card.sp .metric-value { color: var(--amber); }
+.sp-ctrl { display: flex; flex-direction: column; gap: 2px; margin-left: 8px; }
+.sp-ctrl button {
+  width: 22px; height: 17px;
+  background: var(--surface);
+  border: 1px solid var(--b2);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 8px;
+  color: var(--t2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .1s;
+}
+.sp-ctrl button:hover { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+.sp-row { display: flex; align-items: center; }
+
+/* ── Canvas container ── */
+#scene-wrap {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--b2);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--sh-sm);
+  min-height: 240px;
+}
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ── Log view ── */
+#log-view {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--b2);
+  border-radius: 0 10px 10px 10px;
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+}
+#log-view.show { display: flex; }
+
+#log-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--b1);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+#log-count-badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: var(--blue-light);
+  border: 1px solid rgba(0,98,204,.2);
+  color: var(--blue);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+#log-filepath {
+  font-size: 10.5px;
+  color: var(--t3);
+  font-family: 'JetBrains Mono', monospace;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#log-clear-btn {
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--red-bg);
+  border: 1px solid rgba(191,30,46,.25);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+#log-clear-btn:hover { background: #fce8e8; border-color: var(--red); }
+
+#log-head-row {
+  display: flex;
+  padding: 5px 14px;
+  border-bottom: 1px solid var(--b1);
+  background: var(--surface-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--t4);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  flex-shrink: 0;
+}
+#log-head-row .lh-ts   { min-width: 82px; }
+#log-head-row .lh-raw  { flex: 1; }
+#log-head-row .lh-lv   { min-width: 60px; text-align: right; }
+
+#log-rows {
+  flex: 1;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+#log-rows::-webkit-scrollbar { width: 8px; }
+#log-rows::-webkit-scrollbar-track { background: var(--surface-2); }
+#log-rows::-webkit-scrollbar-thumb { background: var(--b2); border-radius: 4px; }
+.lr {
+  display: flex; align-items: center;
+  padding: 4px 14px;
+  border-bottom: 1px solid var(--surface-3);
+  gap: 10px;
+  transition: background .1s;
+}
+.lr:nth-child(even) { background: var(--surface-2); }
+.lr:hover { background: var(--blue-light); }
+.lr .lt  { color: var(--t4); min-width: 82px; }
+.lr .ld  { color: var(--t2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lr .lv  { min-width: 60px; color: var(--blue); text-align: right; font-weight: 600; }
+
+/* ════════════════════════════════════════════════
+   RIGHT COLUMN
+════════════════════════════════════════════════ */
+#right-col {
+  width: 248px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Card component ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--b2);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+  transition: box-shadow .2s;
+}
+.card:hover { box-shadow: var(--sh-md); }
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 9px;
+  border-bottom: 1px solid var(--b1);
+  background: var(--surface-2);
+}
+.card-title-icon {
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-title-icon svg { width: 11px; height: 11px; color: white; fill: white; }
+.card-title-text {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--t2);
+}
+.card-body { padding: 10px 12px; }
+
+/* ── Control buttons ── */
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.ctrl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--b2);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: all .18s;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t3);
+  letter-spacing: .2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+.ctrl-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.ctrl-btn:hover { border-color: var(--b3); color: var(--t2); }
+.ctrl-btn:hover::after { opacity: .04; }
+.ctrl-btn:disabled { opacity: .35; cursor: not-allowed; }
+.ctrl-btn:disabled:hover { border-color: var(--b2); color: var(--t3); }
+.ctrl-btn:disabled:hover::after { opacity: 0; }
+
+/* Pill indicator on each button */
+.ctrl-pill {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  transition: all .2s;
+}
+.ctrl-pill::after {
+  content: '';
+  width: 21px; height: 21px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .3;
+  transition: all .2s;
+}
+
+/* Start */
+.ctrl-btn.c-start .ctrl-pill { border-color: var(--green); color: var(--green); }
+.ctrl-btn.c-start.on { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.ctrl-btn.c-start.on .ctrl-pill::after { opacity: 1; }
+/* Stop */
+.ctrl-btn.c-stop .ctrl-pill  { border-color: var(--red);   color: var(--red); }
+/* Pump */
+.ctrl-btn.c-pump .ctrl-pill  { border-color: var(--amber);  color: var(--amber); }
+.ctrl-btn.c-pump.on  { border-color: var(--amber); background: var(--amber-bg);  color: var(--amber); }
+.ctrl-btn.c-pump.on  .ctrl-pill::after { opacity: 1; }
+/* Sol */
+.ctrl-btn.c-sol .ctrl-pill   { border-color: var(--amber);  color: var(--amber); }
+.ctrl-btn.c-sol.on   { border-color: var(--amber); background: var(--amber-bg);  color: var(--amber); }
+.ctrl-btn.c-sol.on   .ctrl-pill::after { opacity: 1; }
+
+/* ── Actuators ── */
+.act-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--surface-3);
+}
+.act-row:last-child { border-bottom: none; }
+.act-ico {
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  background: var(--surface-3);
+  border: 1px solid var(--b1);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.act-ico svg { width: 15px; height: 15px; stroke: var(--t3); }
+.act-name {
+  flex: 1;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: .2px;
+}
+/* 3D LED */
+.led {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #e2e4e8, #b0b5bf);
+  border: 1px solid #a0a5af;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.18), 0 1px 2px rgba(0,0,0,.1);
+  flex-shrink: 0;
+  transition: all .3s;
+}
+.led.on-g { background: radial-gradient(circle at 38% 32%, #a3f0b0, #0db850); border-color: #0a8a3c; box-shadow: inset 0 2px 3px rgba(0,0,0,.18), 0 0 8px rgba(13,184,80,.55); }
+.led.on-y { background: radial-gradient(circle at 38% 32%, #fde78a, #e09c10); border-color: #b07800; box-shadow: inset 0 2px 3px rgba(0,0,0,.15), 0 0 8px rgba(224,156,16,.55); }
+.led.on-b { background: radial-gradient(circle at 38% 32%, #8ec8ff, #0e72cc); border-color: #0052a0; box-shadow: inset 0 2px 3px rgba(0,0,0,.15), 0 0 8px rgba(14,114,204,.55); }
+.led.on-r { background: radial-gradient(circle at 38% 32%, #ffaaaa, #d42020); border-color: #a81010; box-shadow: inset 0 2px 3px rgba(0,0,0,.15), 0 0 8px rgba(200,30,30,.55); }
+
+/* ── Analog inputs ── */
+.ai-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--surface-3);
+}
+.ai-row:last-child { border-bottom: none; }
+.ai-lbl {
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--t3);
+  min-width: 42px;
+}
+.ai-track {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-4);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--b1);
+}
+.ai-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a9ede 0%, var(--blue) 100%);
+  border-radius: 3px;
+  transition: width .5s cubic-bezier(.22,1,.36,1);
+}
+.ai-val {
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--blue);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ════════════════════════════════════════════════
+   BOTTOM STATUS BAR
+════════════════════════════════════════════════ */
+#statusbar {
+  height: 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--b1);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 0;
+  flex-shrink: 0;
+  font-size: 10.5px;
+  color: var(--t3);
+}
+.sb-item {
+  padding: 0 12px;
+  height: 100%;
+  display: flex; align-items: center;
+  border-right: 1px solid var(--b1);
+  gap: 5px;
+}
+.sb-item:first-child { padding-left: 2px; }
+.sb-item:last-child  { margin-left: auto; border-right: none; }
+.sb-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--b2);
+  flex-shrink: 0;
+}
+.sb-dot.live { background: var(--green); box-shadow: 0 0 4px rgba(13,122,62,.5); }
+
+/* ════════════════════════════════════════════════
+   DIALOG
+════════════════════════════════════════════════ */
+#dlg-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,.45);
+  backdrop-filter: blur(3px);
+  z-index: 200;
+  align-items: center; justify-content: center;
+}
+#dlg-overlay.show { display: flex; }
+#dlg {
+  background: var(--surface);
+  border: 1px solid var(--b2);
+  border-radius: 14px;
+  width: 360px;
+  overflow: hidden;
+  box-shadow: var(--sh-lg);
+  animation: dlg-in .2s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes dlg-in { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+#dlg-header {
+  background: linear-gradient(135deg, var(--title-top), var(--title-bot));
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+#dlg-header svg { width: 18px; height: 18px; fill: rgba(255,255,255,.85); flex-shrink: 0; }
+#dlg-header-text { color: #fff; font-size: 13px; font-weight: 600; }
+#dlg-body { padding: 18px 18px 16px; }
+.dlg-field { margin-bottom: 14px; }
+.dlg-field label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: var(--t2); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .4px;
+}
+.dlg-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--b2);
+  background: var(--surface-2);
+  color: var(--t1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  outline: none;
+  transition: border-color .15s;
+  cursor: pointer;
+}
+.dlg-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,98,204,.12); }
+.dlg-actions {
+  display: flex; gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--b1);
+  margin-top: 4px;
+}
+.dlg-btn {
+  flex: 1; padding: 8px 10px;
+  border-radius: 7px;
+  border: 1.5px solid;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+  letter-spacing: .2px;
+}
+.dlg-btn-primary   { background: var(--blue); border-color: var(--blue); color: #fff; }
+.dlg-btn-primary:hover { background: var(--blue-mid); }
+.dlg-btn-danger    { background: var(--red-bg); border-color: rgba(191,30,46,.35); color: var(--red); }
+.dlg-btn-danger:hover { background: #fce8e8; border-color: var(--red); }
+.dlg-btn-ghost     { background: var(--surface-2); border-color: var(--b2); color: var(--t2); }
+.dlg-btn-ghost:hover { background: var(--surface-3); }
+
+/* ════════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════════ */
+#toast {
+  position: fixed;
+  bottom: 34px; right: 16px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px; font-weight: 500;
+  border: 1px solid;
+  z-index: 999;
+  opacity: 0; transform: translateY(8px);
+  transition: all .22s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+  min-width: 180px;
+  background: var(--surface);
+  box-shadow: var(--sh-md);
+  border-left: 4px solid;
+}
+#toast.show  { opacity: 1; transform: translateY(0); }
+#toast.ok    { border-color: rgba(13,122,62,.25); border-left-color: var(--green); color: var(--green); }
+#toast.err   { border-color: rgba(191,30,46,.25); border-left-color: var(--red);   color: var(--red); }
+#toast.info  { border-color: rgba(0,98,204,.2);   border-left-color: var(--blue);  color: var(--blue); }
+
+/* Utility */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     TITLEBAR
+══════════════════════════════════════════════ -->
+<div id="titlebar">
+  <div id="tb-logo">
+    <!-- Scientech SVG Logo -->
+    <svg id="logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg-flame" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"   stop-color="#7dd3fc"/>
+          <stop offset="55%"  stop-color="#2383e2"/>
+          <stop offset="100%" stop-color="#22c55e"/>
+        </linearGradient>
+        <linearGradient id="lg-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"  stop-color="rgba(255,255,255,.45)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,.10)"/>
+        </linearGradient>
+      </defs>
+      <circle cx="24" cy="24" r="22" fill="none" stroke="url(#lg-ring)" stroke-width="1.5"/>
+      <path d="M24 5C24 5,39 15,39 27C39 36,32 43,24 43C16 43,9 36,9 27C9 15,24 5,24 5Z" fill="url(#lg-flame)" opacity=".95"/>
+      <path d="M24 9C24 9,35 18,35 27C35 34,30 39,24 39" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="24" cy="28" r="5.5" fill="rgba(255,255,255,.90)"/>
+      <text x="24" y="32" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="7.5" font-weight="700" fill="#1050a0">S</text>
+    </svg>
+    <div id="tb-text">
+      <div id="tb-name">Scientech</div>
+      <div id="tb-sub">2473A Level Measuring Instrument</div>
+    </div>
+  </div>
+
+  <div id="tb-divider"></div>
+
+  <div id="tb-com-badge">
+    <div id="tb-com-dot"></div>
+    <span id="tb-com-txt">NOT CONNECTED</span>
+  </div>
+
+  <div id="win-btns">
+    <button class="wbtn" onclick="window.api.minimize()" title="Minimize">
+      <svg viewBox="0 0 11 2" fill="currentColor"><rect width="11" height="1.5" y=".25" rx=".75"/></svg>
+    </button>
+    <button class="wbtn" onclick="window.api.maximize()" title="Maximize">
+      <svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x=".6" y=".6" width="9.8" height="9.8" rx="1"/></svg>
+    </button>
+    <button class="wbtn x" onclick="window.api.close()" title="Close">
+      <svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="1" y1="1" x2="10" y2="10"/><line x1="10" y1="1" x2="1" y2="10"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TOOLBAR
+══════════════════════════════════════════════ -->
+<div id="toolbar">
+  <!-- COM port -->
+  <button class="tb-btn" id="tb-com" onclick="openDlg()">
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0062cc" stroke-width="1.8">
+        <rect x="2" y="7" width="20" height="14" rx="2"/>
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        <line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+      </svg>
+    </div>
+    <span class="tb-label">Select COM</span>
+  </button>
+
+  <div class="tb-divider"></div>
+
+  <button class="tb-btn" id="tb-start" onclick="cmdStart()" disabled>
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><polygon points="10,8 18,12 10,16" fill="#16a34a"/></svg>
+    </div>
+    <span class="tb-label">Start</span>
+  </button>
+
+  <button class="tb-btn" id="tb-stop" onclick="cmdStop()" disabled>
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#dc2626"/></svg>
+    </div>
+    <span class="tb-label">Stop</span>
+  </button>
+
+  <div class="tb-divider"></div>
+
+  <button class="tb-btn" id="tb-log" onclick="toggleLog()">
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0062cc" stroke-width="1.8">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+    </div>
+    <span class="tb-label" id="tb-log-lbl">Start Logging</span>
+  </button>
+
+  <button class="tb-btn" id="tb-logview" onclick="switchTab('log')">
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0062cc" stroke-width="1.8">
+        <line x1="8" y1="6"  x2="21" y2="6"/>
+        <line x1="8" y1="12" x2="21" y2="12"/>
+        <line x1="8" y1="18" x2="21" y2="18"/>
+        <circle cx="3" cy="6"  r="1.2" fill="#0062cc" stroke="none"/>
+        <circle cx="3" cy="12" r="1.2" fill="#0062cc" stroke="none"/>
+        <circle cx="3" cy="18" r="1.2" fill="#0062cc" stroke="none"/>
+      </svg>
+    </div>
+    <span class="tb-label">Log Details</span>
+  </button>
+
+  <div id="tb-right">
+    <div class="status-pill" id="conn-pill">
+      <div class="dot"></div>
+      <span id="conn-txt">DISCONNECTED</span>
+    </div>
+    <div class="clock-pill" id="clock">--:--:--</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     BODY
+══════════════════════════════════════════════ -->
+<div id="body">
+
+  <!-- LEFT COLUMN -->
+  <div id="left-col">
+
+    <div id="tabs">
+      <div class="tab active" id="t-live" onclick="switchTab('live')">Live View</div>
+      <div class="tab"        id="t-log"  onclick="switchTab('log')">Log / Data</div>
+    </div>
+
+    <!-- Metrics -->
+    <div id="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Level Sensor</div>
+        <div class="metric-value" id="m-lv">0.00</div>
+        <div class="metric-unit">Volts (V)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Current Liquid Level</div>
+        <div class="metric-value" id="m-pct">--</div>
+        <div class="metric-unit">Percent (%)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Sensor Output</div>
+        <div class="metric-value" id="m-ma">0.00</div>
+        <div class="metric-unit">mA</div>
+      </div>
+      <div class="metric-card sp">
+        <div class="metric-label">Set Point</div>
+        <div class="sp-row">
+          <div class="metric-value" id="m-sp">80</div>
+          <div class="sp-ctrl">
+            <button onclick="adjSP(1)">▲</button>
+            <button onclick="adjSP(-1)">▼</button>
+          </div>
+        </div>
+        <div class="metric-unit">%</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div id="scene-wrap" class="">
+      <canvas id="scene"></canvas>
+    </div>
+
+    <!-- Log view -->
+    <div id="log-view">
+      <div id="log-toolbar">
+        <span id="log-count-badge">0 entries</span>
+        <span id="log-filepath"></span>
+        <button id="log-clear-btn" onclick="clearLog()">Clear</button>
+      </div>
+      <div id="log-head-row">
+        <span class="lh-ts">Time</span>
+        <span class="lh-raw">Raw Data</span>
+        <span class="lh-lv">Level</span>
+      </div>
+      <div id="log-rows"></div>
+    </div>
+
+  </div><!-- /left-col -->
+
+  <!-- RIGHT COLUMN -->
+  <div id="right-col">
+
+    <!-- Controls -->
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <span class="card-title-text">Controls</span>
+      </div>
+      <div class="card-body">
+        <div class="ctrl-grid">
+          <button class="ctrl-btn c-start" id="c-start" onclick="cmdStart()" disabled>
+            <div class="ctrl-pill"></div>Start
+          </button>
+          <button class="ctrl-btn c-stop" id="c-stop" onclick="cmdStop()" disabled>
+            <div class="ctrl-pill"></div>Stop
+          </button>
+          <button class="ctrl-btn c-pump" id="c-pump" onclick="togglePump()" disabled>
+            <div class="ctrl-pill"></div>Pump
+          </button>
+          <button class="ctrl-btn c-sol" id="c-sol" onclick="toggleSol()" disabled>
+            <div class="ctrl-pill"></div>Solenoid
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actuators -->
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon" style="background:#6b7280;">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="white"/></svg>
+        </div>
+        <span class="card-title-text">Actuators</span>
+      </div>
+      <div class="card-body" style="padding:8px 12px;">
+        <div class="act-row">
+          <div class="act-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+            </svg>
+          </div>
+          <span class="act-name">Pump</span>
+          <div class="led" id="led-pump"></div>
+        </div>
+        <div class="act-row">
+          <div class="act-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+              <path d="M12 2v20M5 12h14"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <span class="act-name">Solenoid</span>
+          <div class="led" id="led-sol"></div>
+        </div>
+        <div class="act-row">
+          <div class="act-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+            </svg>
+          </div>
+          <span class="act-name">Indicator</span>
+          <div class="led" id="led-vis"></div>
+        </div>
+        <div class="act-row">
+          <div class="act-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </div>
+          <span class="act-name">Buzzer</span>
+          <div class="led" id="led-buz"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analog Inputs -->
+    <div class="card" style="flex:1;">
+      <div class="card-title">
+        <div class="card-title-icon" style="background:#0891b2;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <span class="card-title-text">Analog Inputs</span>
+      </div>
+      <div class="card-body">
+        <div class="ai-row">
+          <div class="ai-lbl">LEVEL</div>
+          <div class="ai-track"><div class="ai-fill" id="b-lv"  style="width:0%"></div></div>
+          <div class="ai-val"  id="v-lv">0.00V</div>
+        </div>
+        <div class="ai-row">
+          <div class="ai-lbl">AI-1</div>
+          <div class="ai-track"><div class="ai-fill" id="b-a1"  style="width:0%"></div></div>
+          <div class="ai-val"  id="v-a1">0.00V</div>
+        </div>
+        <div class="ai-row">
+          <div class="ai-lbl">AI-2</div>
+          <div class="ai-track"><div class="ai-fill" id="b-a2"  style="width:0%"></div></div>
+          <div class="ai-val"  id="v-a2">0.00V</div>
+        </div>
+        <div class="ai-row">
+          <div class="ai-lbl">AI-3</div>
+          <div class="ai-track"><div class="ai-fill" id="b-a3"  style="width:0%"></div></div>
+          <div class="ai-val"  id="v-a3">0.00V</div>
+        </div>
+        <div class="ai-row">
+          <div class="ai-lbl">AI-4</div>
+          <div class="ai-track"><div class="ai-fill" id="b-a4"  style="width:0%"></div></div>
+          <div class="ai-val"  id="v-a4">0.00V</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /right-col -->
+</div><!-- /body -->
+
+<!-- STATUS BAR -->
+<div id="statusbar">
+  <div class="sb-item">
+    <div class="sb-dot" id="sb-dot"></div>
+    <span id="sb-mode">Mode: –</span>
+  </div>
+  <div class="sb-item"><span id="sb-port">Port: Not Connected</span></div>
+  <div class="sb-item"><span id="sb-pkt">Packets: 0</span></div>
+  <div class="sb-item"><span>Scientech 2473A &nbsp;·&nbsp; v1.0</span></div>
+</div>
+
+<!-- DIALOG -->
+<div id="dlg-overlay">
+  <div id="dlg">
+    <div id="dlg-header">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      <span id="dlg-header-text">COM Port Configuration</span>
+    </div>
+    <div id="dlg-body">
+      <div class="dlg-field">
+        <label>Serial Port</label>
+        <select class="dlg-select" id="dlg-port"><option value="">Select port…</option></select>
+      </div>
+      <div class="dlg-field">
+        <label>Baud Rate</label>
+        <select class="dlg-select" id="dlg-baud">
+          <option value="9600"   selected>9600</option>
+          <option value="19200">19200</option>
+          <option value="38400">38400</option>
+          <option value="57600">57600</option>
+          <option value="115200">115200</option>
+        </select>
+      </div>
+      <div class="dlg-actions">
+        <button class="dlg-btn dlg-btn-primary" onclick="doConnect()">Connect</button>
+        <button class="dlg-btn dlg-btn-danger"  onclick="doDisconnect()">Disconnect</button>
+        <button class="dlg-btn dlg-btn-ghost"   onclick="closeDlg()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+/* ── State ─────────────────────────────────────────────────── */
+const S = {
+  connected:false, running:false, pump:false, sol:false,
+  buzzer:false, level:0, sp:80, logN:0, pkts:0, port:''
+};
+
+/* ── Canvas ─────────────────────────────────────────────────── */
+const CVS = document.getElementById('scene');
+const ctx = CVS.getContext('2d');
+let raf;
+
+function resize() {
+  const w = document.getElementById('scene-wrap');
+  CVS.width  = w.clientWidth;
+  CVS.height = w.clientHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ── Drawing helpers ──────────────────────────────────────── */
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function drawScene() {
+  const W=CVS.width, H=CVS.height;
+  ctx.clearRect(0,0,W,H);
+
+  /* ── Background ── */
+  ctx.fillStyle='#f6f8fc'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(0,0,0,0.045)'; ctx.lineWidth=1;
+  for(let x=0;x<W;x+=28){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0;y<H;y+=28){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  const T = Date.now();
+
+  /* ════════════════════════════════════════════
+     MEASURING TANK (left)
+  ════════════════════════════════════════════ */
+  const TX=W*.07, TY=H*.10, TW=W*.16, TH=H*.72;
+
+  /* Shadow */
+  ctx.shadowColor='rgba(0,0,0,.12)'; ctx.shadowBlur=12; ctx.shadowOffsetY=3;
+  roundRect(TX-2,TY-2,TW+4,TH+4,4);
+  ctx.fillStyle='#dde6f2'; ctx.fill();
+  ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+
+  /* Tank body */
+  roundRect(TX,TY,TW,TH,3);
+  ctx.fillStyle='#f0f6ff'; ctx.fill();
+  ctx.strokeStyle='#b0c4dc'; ctx.lineWidth=1.5;
+  ctx.stroke();
+
+  /* Water fill */
+  const WH=TH*S.level, WY=TY+TH-WH;
+  if(WH>3){
+    const wg=ctx.createLinearGradient(TX,WY,TX+TW,TY+TH);
+    wg.addColorStop(0,'rgba(56,148,240,.70)');
+    wg.addColorStop(.6,'rgba(28,110,210,.82)');
+    wg.addColorStop(1,'rgba(18,80,180,.90)');
+    ctx.fillStyle=wg;
+    ctx.save();
+    roundRect(TX,TY,TW,TH,3); ctx.clip();
+    ctx.fillRect(TX,WY,TW,WH);
+
+    /* Wave */
+    const wt=T/850;
+    ctx.fillStyle='rgba(140,200,255,.28)';
+    ctx.beginPath(); ctx.moveTo(TX,WY);
+    for(let x=0;x<=TW;x++) ctx.lineTo(TX+x, WY+Math.sin((x/17)+wt)*3+Math.sin((x/9)+wt*1.3)*1.2);
+    ctx.lineTo(TX+TW,WY); ctx.closePath(); ctx.fill();
+    /* Sheen */
+    ctx.fillStyle='rgba(200,232,255,.22)';
+    ctx.fillRect(TX+5,WY+3,TW*.35,4);
+    ctx.restore();
+  }
+
+  /* Setpoint dashed line */
+  const SPY=TY+TH-TH*(S.sp/100);
+  ctx.save();
+  ctx.strokeStyle='rgba(180,83,9,.75)'; ctx.lineWidth=1.5;
+  ctx.setLineDash([6,4]);
+  ctx.beginPath(); ctx.moveTo(TX-8,SPY); ctx.lineTo(TX+TW+8,SPY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(180,83,9,.85)'; ctx.font='bold 9px Inter'; ctx.textAlign='left';
+  ctx.fillText('SP',TX+TW+3,SPY-3);
+  ctx.restore();
+
+  /* Gauge ticks */
+  for(let i=0;i<=10;i++){
+    const gy=TY+TH-(TH*i/10);
+    ctx.strokeStyle=i%5===0?'#7a9cbf':'#b8ccdf'; ctx.lineWidth=i%5===0?1.5:1;
+    ctx.beginPath(); ctx.moveTo(TX+TW,gy); ctx.lineTo(TX+TW+(i%5===0?10:5),gy); ctx.stroke();
+    if(i%5===0){
+      ctx.fillStyle='#6480a0'; ctx.font='9px JetBrains Mono,Consolas,monospace'; ctx.textAlign='left';
+      ctx.fillText(i*10+'%',TX+TW+12,gy+3.5);
+    }
+  }
+  ctx.textAlign='center';
+
+  /* Ultrasonic sensor */
+  const SX=TX+TW/2-18, SY=TY-46;
+  ctx.shadowColor='rgba(0,0,0,.10)'; ctx.shadowBlur=6;
+  roundRect(SX,SY,36,26,5);
+  ctx.fillStyle='#dbeafe'; ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.strokeStyle='#7ab0e0'; ctx.lineWidth=1.2; ctx.stroke();
+  /* Signal arcs */
+  ctx.strokeStyle='#2060b0'; ctx.lineWidth=1;
+  for(let i=1;i<=2;i++){
+    ctx.beginPath(); ctx.arc(TX+TW/2,SY+28,i*7+3,-Math.PI*.65,-Math.PI*.35); ctx.stroke();
+  }
+  ctx.fillStyle='#1050a0'; ctx.font='bold 9px Inter,Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('US',TX+TW/2,SY+18);
+  /* Cable */
+  ctx.strokeStyle='#90b0d0'; ctx.lineWidth=1;
+  ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(TX+TW/2,SY+26); ctx.lineTo(TX+TW/2,TY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  /* Tank labels */
+  ctx.fillStyle='#1050a0'; ctx.font='bold 11px Inter,Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('MEASURING TANK',TX+TW/2,TY-56);
+  ctx.fillStyle='#5878a8'; ctx.font='10px Inter,Segoe UI';
+  ctx.fillText('Ultrasonic Sensor',TX+TW/2,TY-44);
+
+  /* ════════════════════════════════════════════
+     PIPES
+  ════════════════════════════════════════════ */
+  const PW=10, PW2=5, mainY=H*.76;
+  const outX=TX+TW/2;
+
+  function hpipe(x1,x2,y){
+    const gx=ctx.createLinearGradient(0,y-PW2,0,y+PW2);
+    gx.addColorStop(0,'#cad8ea'); gx.addColorStop(.4,'#dce8f4'); gx.addColorStop(1,'#b0c4d8');
+    ctx.fillStyle=gx;
+    ctx.strokeStyle='#8fb0cc'; ctx.lineWidth=1;
+    ctx.fillRect(Math.min(x1,x2),y-PW2,Math.abs(x2-x1),PW);
+    ctx.strokeRect(Math.min(x1,x2),y-PW2,Math.abs(x2-x1),PW);
+    ctx.fillStyle='rgba(255,255,255,.45)';
+    ctx.fillRect(Math.min(x1,x2),y-PW2,Math.abs(x2-x1),2.5);
+  }
+  function vpipe(x,y1,y2){
+    const gx=ctx.createLinearGradient(x-PW2,0,x+PW2,0);
+    gx.addColorStop(0,'#b0c4d8'); gx.addColorStop(.4,'#dce8f4'); gx.addColorStop(1,'#cad8ea');
+    ctx.fillStyle=gx;
+    ctx.strokeStyle='#8fb0cc'; ctx.lineWidth=1;
+    ctx.fillRect(x-PW2,Math.min(y1,y2),PW,Math.abs(y2-y1));
+    ctx.strokeRect(x-PW2,Math.min(y1,y2),PW,Math.abs(y2-y1));
+    ctx.fillStyle='rgba(255,255,255,.42)';
+    ctx.fillRect(x-PW2,Math.min(y1,y2),2.5,Math.abs(y2-y1));
+  }
+
+  const VX=W*.37;
+  vpipe(outX,TY+TH,mainY);
+  hpipe(outX,VX+15,mainY);
+  hpipe(VX-15,W*.52,mainY);
+
+  /* ════════════════════════════════════════════
+     VALVE
+  ════════════════════════════════════════════ */
+  const vOpen=S.sol&&S.running;
+  ctx.save();
+  ctx.shadowColor=vOpen?'rgba(13,122,62,.3)':'rgba(0,0,0,.08)';
+  ctx.shadowBlur=vOpen?10:4;
+  ctx.fillStyle=vOpen?'#dcfce7':'#f0f0f4';
+  ctx.strokeStyle=vOpen?'#15803d':'#9098aa'; ctx.lineWidth=1.8;
+  ctx.beginPath();
+  ctx.moveTo(VX-14,mainY-12); ctx.lineTo(VX+14,mainY+12);
+  ctx.lineTo(VX+14,mainY-12); ctx.lineTo(VX-14,mainY+12);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle='#58668a'; ctx.font='10px Inter,Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('Valve',VX,mainY+28);
+
+  /* ════════════════════════════════════════════
+     STORAGE TANK (right)
+  ════════════════════════════════════════════ */
+  const STX=W*.52, STY=H*.22, STW=W*.40, STH=H*.64;
+
+  ctx.shadowColor='rgba(0,0,0,.10)'; ctx.shadowBlur=10; ctx.shadowOffsetY=3;
+  roundRect(STX-2,STY-2,STW+4,STH+4,4);
+  ctx.fillStyle='#dde6f2'; ctx.fill();
+  ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+
+  roundRect(STX,STY,STW,STH,3);
+  ctx.fillStyle='#f0f6ff'; ctx.fill();
+  ctx.strokeStyle='#a8c0d8'; ctx.lineWidth=1.5; ctx.stroke();
+
+  const STWH=STH*.76, STWY=STY+STH-STWH;
+  const stg=ctx.createLinearGradient(STX,STWY,STX,STY+STH);
+  stg.addColorStop(0,'rgba(56,148,240,.62)');
+  stg.addColorStop(1,'rgba(18,80,180,.80)');
+  ctx.fillStyle=stg;
+  ctx.save();
+  roundRect(STX,STY,STW,STH,3); ctx.clip();
+  ctx.fillRect(STX,STWY,STW,STWH);
+  ctx.fillStyle='rgba(200,230,255,.22)'; ctx.fillRect(STX+10,STWY+5,STW*.3,5);
+  ctx.restore();
+
+  vpipe(STX+STW/2,mainY,STY+STH);
+  ctx.fillStyle='#1050a0'; ctx.font='bold 11px Inter,Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('STORAGE TANK',STX+STW/2,STY-12);
+
+  /* ════════════════════════════════════════════
+     PUMP
+  ════════════════════════════════════════════ */
+  const PX=STX+STW/2, PY=STY+STH+22, pOn=S.pump&&S.running;
+  ctx.save();
+  if(pOn){ ctx.shadowColor='rgba(13,122,62,.3)'; ctx.shadowBlur=12; }
+  else   { ctx.shadowColor='rgba(0,0,0,.08)'; ctx.shadowBlur=6; }
+  ctx.fillStyle=pOn?'#dcfce7':'#f0f0f4';
+  ctx.strokeStyle=pOn?'#15803d':'#9098aa'; ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.arc(PX,PY,20,0,Math.PI*2);
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  /* Blades */
+  const bt=T/200;
+  for(let i=0;i<4;i++){
+    const a=bt+i*Math.PI/2;
+    ctx.strokeStyle=pOn?'rgba(0,100,160,.65)':'rgba(140,150,170,.55)';
+    ctx.lineWidth=pOn?2:1.5;
+    ctx.beginPath(); ctx.moveTo(PX,PY);
+    ctx.lineTo(PX+Math.cos(a)*13,PY+Math.sin(a)*13); ctx.stroke();
+    /* Blade tip circle */
+    ctx.fillStyle=pOn?'rgba(0,100,160,.5)':'rgba(140,150,170,.4)';
+    ctx.beginPath(); ctx.arc(PX+Math.cos(a)*13,PY+Math.sin(a)*13,2.5,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle='#58668a'; ctx.font='10px Inter,Segoe UI'; ctx.textAlign='center';
+  ctx.fillText('Pump',PX,PY+38);
+
+  /* ════════════════════════════════════════════
+     DISCONNECTED OVERLAY
+  ════════════════════════════════════════════ */
+  if(!S.connected){
+    ctx.fillStyle='rgba(246,248,252,.88)'; ctx.fillRect(0,0,W,H);
+    /* Card */
+    const cW=380,cH=90,cX=W/2-cW/2,cY=H/2-cH/2;
+    ctx.shadowColor='rgba(0,0,0,.12)'; ctx.shadowBlur=20;
+    roundRect(cX,cY,cW,cH,10);
+    ctx.fillStyle='#fff'; ctx.fill(); ctx.shadowBlur=0;
+    ctx.strokeStyle='#dde1e8'; ctx.lineWidth=1; ctx.stroke();
+    /* Blue stripe */
+    const sG=ctx.createLinearGradient(cX,cY,cX,cY+26);
+    sG.addColorStop(0,'#1565d8'); sG.addColorStop(1,'#003c8f');
+    roundRect(cX,cY,cW,26,10);
+    ctx.fillStyle=sG; ctx.fill();
+    roundRect(cX,cY+16,cW,10,0); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 12px Inter,Segoe UI'; ctx.textAlign='left';
+    ctx.fillText('  Information',cX+8,cY+17);
+    ctx.fillStyle='#374151'; ctx.font='13px Inter,Segoe UI'; ctx.textAlign='center';
+    ctx.fillText('Please select a COM port to begin monitoring.',W/2,H/2+16);
+    ctx.fillStyle='#9ca3af'; ctx.font='11px Inter,Segoe UI';
+    ctx.fillText('Click "Select COM" in the toolbar.',W/2,H/2+36);
+  }
+
+  raf=requestAnimationFrame(drawScene);
+}
+drawScene();
+
+/* ── Clock ──────────────────────────────────────────────────── */
+setInterval(()=> document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB'), 1000);
+
+/* ── Tab switcher ───────────────────────────────────────────── */
+function switchTab(t){
+  const live=t==='live';
+  document.getElementById('t-live').classList.toggle('active',live);
+  document.getElementById('t-log').classList.toggle('active',!live);
+  document.getElementById('scene-wrap').classList.toggle('hidden',!live);
+  document.getElementById('metrics').classList.toggle('hidden',!live);
+  document.getElementById('log-view').classList.toggle('show',!live);
+}
+
+/* ── Dialog ─────────────────────────────────────────────────── */
+async function openDlg(){
+  document.getElementById('dlg-overlay').classList.add('show');
+  const ports=await window.api.listPorts();
+  const sel=document.getElementById('dlg-port');
+  sel.innerHTML='<option value="">Select port…</option>';
+  ports.forEach(p=>{ const o=document.createElement('option'); o.value=o.textContent=p; sel.appendChild(o); });
+}
+function closeDlg(){ document.getElementById('dlg-overlay').classList.remove('show'); }
+document.getElementById('dlg-overlay').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeDlg(); });
+
+/* ── Connect / Disconnect ───────────────────────────────────── */
+async function doConnect(){
+  const port=document.getElementById('dlg-port').value;
+  const baud=document.getElementById('dlg-baud').value;
+  if(!port){ toast('Please select a port.','err'); return; }
+  const r=await window.api.connectPort(port,baud);
+  if(r.success){ setConn(true,port,baud); closeDlg(); toast(`Connected to ${port} @ ${baud}`,'ok'); }
+  else toast('Connection failed: '+r.error,'err');
+}
+async function doDisconnect(){
+  await window.api.disconnectPort();
+  setConn(false); closeDlg(); toast('Disconnected.','info');
+}
+function setConn(yes,p='',b=''){
+  S.connected=yes; S.port=p;
+  /* titlebar badge */
+  const badge=document.getElementById('tb-com-badge');
+  document.getElementById('tb-com-txt').textContent=yes?p:'NOT CONNECTED';
+  badge.classList.toggle('online',yes);
+  /* toolbar pill */
+  const pill=document.getElementById('conn-pill');
+  document.getElementById('conn-txt').textContent=yes?p:'DISCONNECTED';
+  pill.classList.toggle('live',yes);
+  /* statusbar */
+  document.getElementById('sb-port').textContent='Port: '+(yes?p:'Not Connected');
+  document.getElementById('sb-dot').classList.toggle('live',yes);
+  /* buttons */
+  ['tb-start','tb-stop'].forEach(id=>document.getElementById(id).disabled=!yes);
+  ['c-start','c-stop','c-pump','c-sol'].forEach(id=>document.getElementById(id).disabled=!yes);
+  if(!yes){ S.running=false; S.pump=false; S.sol=false; refreshUI(); }
+}
+
+/* ── Commands ───────────────────────────────────────────────── */
+async function cmdStart(){ const r=await window.api.sendCommand('START'); if(r.success){S.running=true;refreshUI();} }
+async function cmdStop(){  const r=await window.api.sendCommand('STOP');  if(r.success){S.running=false;S.pump=false;S.sol=false;refreshUI();} }
+async function togglePump(){
+  if(!S.running){ toast('Start system first.','info'); return; }
+  const r=await window.api.sendCommand(S.pump?'PUMP OFF':'PUMP ON');
+  if(r.success){ S.pump=!S.pump; refreshUI(); }
+}
+async function toggleSol(){
+  if(!S.running){ toast('Start system first.','info'); return; }
+  const r=await window.api.sendCommand(S.sol?'SOL OFF':'SOL ON');
+  if(r.success){ S.sol=!S.sol; refreshUI(); }
+}
+
+/* ── Setpoint ───────────────────────────────────────────────── */
+function adjSP(d){ S.sp=Math.max(0,Math.min(100,S.sp+d)); document.getElementById('m-sp').textContent=S.sp; }
+
+/* ── Serial data ────────────────────────────────────────────── */
+window.api.onSerialData(line=>{
+  const ex=k=>{ const m=line.match(new RegExp(k+':[\\s]*([\\d.]+)')); return m?parseFloat(m[1]):null; };
+  const exs=k=>{ const m=line.match(new RegExp(k+':(\\w+)')); return m?m[1]:null; };
+  const run=ex('RUN'),pump=ex('PUMP'),sol=ex('SOL');
+  const lv=ex('LEVEL_V'),a1=ex('AI1_V'),a2=ex('AI2_V'),a3=ex('AI3_V'),a4=ex('AI4_V');
+  const mode=exs('MODE');
+  if(run!==null)  S.running=!!run;
+  if(pump!==null) S.pump=!!pump;
+  if(sol!==null)  S.sol=!!sol;
+  if(lv!==null){
+    S.level=Math.min(1,lv/5);
+    document.getElementById('m-lv').textContent=lv.toFixed(2);
+    document.getElementById('m-pct').textContent=(S.level*100).toFixed(1);
+    document.getElementById('m-ma').textContent=(4+S.level*16).toFixed(2);
+    setBar('lv',lv);
+  }
+  if(a1!==null)setBar('a1',a1); if(a2!==null)setBar('a2',a2);
+  if(a3!==null)setBar('a3',a3); if(a4!==null)setBar('a4',a4);
+  if(mode) document.getElementById('sb-mode').textContent='Mode: '+mode;
+  S.pkts++; document.getElementById('sb-pkt').textContent='Packets: '+S.pkts;
+  refreshUI(); addLogRow(line,lv);
+});
+window.api.onSerialError(m=>toast('Serial error: '+m,'err'));
+window.api.onPortClosed(()=>{ setConn(false); toast('Port closed.','info'); });
+
+function setBar(id,v){
+  const pct=Math.min(100,(v/5)*100).toFixed(0)+'%';
+  const b=document.getElementById('b-'+id), val=document.getElementById('v-'+id);
+  if(b) b.style.width=pct; if(val) val.textContent=v.toFixed(2)+'V';
+}
+
+/* ── UI refresh ─────────────────────────────────────────────── */
+function refreshUI(){
+  /* control buttons */
+  setCtrl('c-start',S.running);
+  setCtrl('c-pump', S.pump);
+  setCtrl('c-sol',  S.sol);
+  /* LEDs */
+  setLED('led-pump', S.pump&&S.running, 'g');
+  setLED('led-sol',  S.sol&&S.running,  'y');
+  setLED('led-vis',  S.running,          'b');
+  setLED('led-buz',  S.buzzer,           'r');
+}
+function setCtrl(id,on){ document.getElementById(id).classList.toggle('on',on); }
+function setLED(id,on,c){ const e=document.getElementById(id); if(e) e.className='led'+(on?` on-${c}`:''); }
+
+/* ── Logging ────────────────────────────────────────────────── */
+let logActive=false;
+async function toggleLog(){
+  if(!logActive){
+    const r=await window.api.startLogging(); if(!r.success){toast('Logging cancelled.','info');return;}
+    logActive=true;
+    document.getElementById('tb-log-lbl').textContent='Stop Logging';
+    document.getElementById('tb-log').classList.add('active');
+    document.getElementById('log-filepath').textContent=r.filePath||'';
+    toast('Logging started.','ok');
+  } else {
+    await window.api.stopLogging(); logActive=false;
+    document.getElementById('tb-log-lbl').textContent='Start Logging';
+    document.getElementById('tb-log').classList.remove('active');
+    toast('Log saved.','info');
+  }
+}
+function addLogRow(raw,lv){
+  const ts=new Date().toTimeString().split(' ')[0]; S.logN++;
+  const r=document.createElement('div'); r.className='lr';
+  r.innerHTML=`<span class="lt">${ts}</span><span class="ld">${raw}</span><span class="lv">${lv!==null?lv.toFixed(2)+'V':'—'}</span>`;
+  const b=document.getElementById('log-rows');
+  b.appendChild(r); b.scrollTop=b.scrollHeight;
+  while(b.children.length>500) b.removeChild(b.firstChild);
+  document.getElementById('log-count-badge').textContent=S.logN+' entries';
+}
+function clearLog(){
+  document.getElementById('log-rows').innerHTML='';
+  S.logN=0; document.getElementById('log-count-badge').textContent='0 entries';
+}
+
+/* ── Toast ──────────────────────────────────────────────────── */
+let _tt;
+function toast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='show '+type;
+  clearTimeout(_tt); _tt=setTimeout(()=>t.className='',3500);
+}
+</script>
+</body>
+</html>
